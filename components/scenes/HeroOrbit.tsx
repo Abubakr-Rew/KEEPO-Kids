@@ -46,7 +46,7 @@ function Ring({
     <div className={`orbit-layer orbit-layer--${layer}`} style={css({ "--px": `${px}px` })} aria-hidden="true">
       <div className="orbit" style={css({ "--d": d })}>
         <div className="orbit__spin" style={css({ "--t": `${t}s`, "--dir": dir })}>
-          <svg className="orbit__ring" viewBox="0 0 200 200">
+          <svg className="orbit__ring" viewBox="0 0 200 200" aria-hidden="true">
             <circle
               cx="100"
               cy="100"

@@ -1,13 +1,17 @@
 /* Hallmark · shape: scenes · genre: editorial · theme: custom (UI kit KEEPO Kids) · redesign: full · copy: shortened from facts · job: learn and get in touch
  * paper: #F6F8FB · accent: #2A66D9 · display: Inter · body: Inter · hero: phone on a geozone orbit · nav: edge-aligned · footer: mast on navy · signature: the parent app built from the UI kit, each scene drives one real screen (orbit and live map, route history, AI verdict, geozone radius, last known, pairing code)
- * axes: light/neo-grotesk/cool · posture: precise · contrast: pass · fold: pass · v2.0.0 */
+ * axes: light/neo-grotesk/cool · surface: absolute (kit white #FFFFFF cards on #F6F8FB paper) · posture: precise · contrast: pass · fold: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: S, the formats are drawn devices, not photographs of the tracker; the slot waits for real photos */
 /* Hallmark · waive 47b · several phone frames on the page · each scene shows one screen of the KEEPO Kids parent app rebuilt from its UI kit, so the frame carries the product itself */
 /* Hallmark · waive 84 · the parent app is not public yet · its screens are rebuilt in HTML from the team's UI kit with sample data (Айдана, 8 лет) */
-/* Hallmark · waive 63 · middle dots inside the phone screens only · the UI kit joins status strings with a middle dot («Айдана · Live», «Иллюстративная карта · пример данных»); outside the phone no string uses it */
-/* Hallmark · waive 54 · capital labels inside the phone screens only · the UI kit sets section labels and street names in capitals; outside the phone no label is tracked or capitalised */
-/* Hallmark · waive 26b · no form control and no aria-disabled anywhere on the page · contact goes through the Instagram and email links */
+/* Hallmark · waive 26b · no form control and no aria-disabled anywhere on the page · the KEEPO Kids contact block offers only Instagram and mail links, so there is no input to disable */
+/* Hallmark · waive 7b · pure white on cards, the tab bar, sheets and toggles · the KEEPO Kids UI kit specifies white #FFFFFF for every card and bar of the parent app */
+/* Hallmark · waive 44c · the first screen is the orbit stage, not copy · the phone with the live map and the geozone rings fills the right half of the first screen */
 /* Hallmark · dropped team · the KEEPO Kids owner asked to remove the Team section; Enactus stays as one line in the footer */
+/* Hallmark · dropped #problem, #solution, #app · the final redesign merges problem and solution into «Обычный трекер ставит точку» (#day) and spreads the app features over the scenes */
+/* Hallmark · dropped old headings and clip-fabric · the page is a third shorter: the problem text, «Какие состояния распознаёт трекер», «GPS работает, только когда нужен» and the format cards became scene copy and a format list */
+/* Hallmark · dropped standing, walking · the old state radios became the AI state picker buttons (aria-pressed) */
+/* KEEPO Kids · решение владельца (2026-12-06): внутри экранов телефона подписи заглавными и строки через «·» остаются как в UI kit (.scr-caps, .scr-badge--caps, «Айдана · Live»); вне телефона их нет. Hallmark считает это Floor (54, 63, 67) и исключений не принимает, поэтому эти находки остаются в отчёте осознанно. */
 @import "tailwindcss";
 @import "./tokens.css";
 @import "./base.css" layer(base);
@@ -24,6 +28,9 @@
 
   .section {
     padding-block: var(--section-gap);
+    /* секции ниже первого экрана не раскладываются до прокрутки: меньше работы на старте */
+    content-visibility: auto;
+    contain-intrinsic-size: auto 56rem;
   }
 
   .h2 {
@@ -106,7 +113,7 @@
     align-items: center;
     gap: 0.375rem;
     min-height: 1.75rem;
-    padding: 0.25rem 0.75rem;
+    padding: var(--space-1) var(--space-3);
     border-radius: var(--radius-pill);
     font-size: 0.875rem;
     font-weight: 600;

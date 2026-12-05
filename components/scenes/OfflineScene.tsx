@@ -32,7 +32,7 @@ export function OfflineScene() {
   };
 
   return (
-    <div ref={ref} className="grid gap-12 lg:grid-cols-[auto_minmax(0,1fr)] lg:items-center lg:gap-20">
+    <div ref={ref} className="grid grid-cols-[minmax(0,1fr)] gap-12 lg:grid-cols-[auto_minmax(0,1fr)] lg:items-center lg:gap-20">
       <div className="order-2 mx-auto w-[16rem] sm:w-[17rem] lg:order-1">
         <Phone label={lost ? offline.phoneLabelOffline : offline.phoneLabelOnline}>
           <HomeScreen className={lost ? "is-hidden" : ""} />

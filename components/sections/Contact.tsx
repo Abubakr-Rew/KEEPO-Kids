@@ -6,9 +6,9 @@ import { Icon } from "../Icon";
 export function Contact() {
   return (
     <section id={contact.id} aria-labelledby={`${contact.id}-title`} className="section pt-0">
-      <div className="container-page grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-center lg:gap-16">
+      <div className="container-page grid grid-cols-[minmax(0,1fr)] gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-center lg:gap-16">
         <figure data-reveal>
-          <blockquote className="text-[clamp(1.25rem,1.05rem+0.9vw,1.75rem)] leading-snug font-medium tracking-[-0.015em]">
+          <blockquote className="text-[clamp(1.25rem,1.05rem+0.9vw,1.75rem)] leading-snug tracking-[-0.015em]">
             «{mission.quote}»
           </blockquote>
           <figcaption className="mt-4 text-muted">{mission.author}</figcaption>
@@ -19,7 +19,7 @@ export function Contact() {
             {contact.title}
           </h2>
           <p className="mt-4 text-lg leading-relaxed text-on-navy-soft">{contact.text}</p>
-          <ul className="mt-7 grid gap-2">
+          <ul className="mt-7 grid grid-cols-[minmax(0,1fr)] gap-2">
             {contact.channels.map((c) => {
               const external = c.href.startsWith("http");
               return (

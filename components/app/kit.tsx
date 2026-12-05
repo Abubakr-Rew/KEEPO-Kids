@@ -38,10 +38,10 @@ export function StatusBar() {
     <div className="scr-status">
       <span>9:41</span>
       <span className="scr-status__icons">
-        <svg viewBox="0 0 18 12" fill="currentColor">
+        <svg viewBox="0 0 18 12" fill="currentColor" aria-hidden="true">
           <path d="M9 2.2c2.6 0 5 1 6.8 2.7l1.2-1.3A11.3 11.3 0 0 0 9 .4 11.3 11.3 0 0 0 1 3.6l1.2 1.3A9.6 9.6 0 0 1 9 2.2Zm0 3.4c1.7 0 3.2.6 4.4 1.7l1.2-1.3A8.2 8.2 0 0 0 9 3.8c-2.2 0-4.2.8-5.6 2.2l1.2 1.3C5.8 6.2 7.3 5.6 9 5.6Zm0 3.3c.8 0 1.5.3 2 .8L9 12 7 9.7c.5-.5 1.2-.8 2-.8Z" />
         </svg>
-        <svg viewBox="0 0 27 12">
+        <svg viewBox="0 0 27 12" aria-hidden="true">
           <rect x="0.5" y="0.5" width="23" height="11" rx="3" fill="none" stroke="currentColor" opacity="0.4" />
           <rect x="2" y="2" width="20" height="8" rx="1.6" fill="currentColor" />
           <rect x="25" y="4" width="1.6" height="4" rx="0.8" fill="currentColor" opacity="0.5" />
@@ -144,7 +144,7 @@ export function AvatarArt({ x, y, size }: { x: number; y: number; size: number }
 /** Аватар отдельной картинкой (для карточек и чипов). */
 export function Avatar({ size = 40 }: { size?: number }) {
   return (
-    <svg viewBox="0 0 100 100" style={{ width: `calc(${size} * var(--u))`, height: `calc(${size} * var(--u))` }}>
+    <svg viewBox="0 0 100 100" aria-hidden="true" style={{ width: `calc(${size} * var(--u))`, height: `calc(${size} * var(--u))` }}>
       <AvatarArt x={50} y={50} size={100} />
     </svg>
   );
@@ -153,7 +153,7 @@ export function Avatar({ size = 40 }: { size?: number }) {
 /** Трекер KEEPO в стиле значка из экрана «Привязка трекера». */
 export function DeviceArt({ size = 64 }: { size?: number }) {
   return (
-    <svg viewBox="0 0 60 96" style={{ height: `calc(${size} * var(--u))`, width: "auto" }}>
+    <svg viewBox="0 0 60 96" aria-hidden="true" style={{ height: `calc(${size} * var(--u))`, width: "auto" }}>
       <rect x="2" y="2" width="56" height="92" rx="24" fill="var(--color-navy)" />
       <rect x="25" y="13" width="10" height="4" rx="2" fill="var(--color-pale-strong)" />
       <circle cx="30" cy="54" r="9" fill="var(--color-blue)" />
@@ -220,15 +220,18 @@ export function MapArt({
   children,
   fill = false,
   note = true,
+  noteTop = false,
 }: {
   view?: [number, number, number, number];
   children?: ReactNode;
   fill?: boolean;
   note?: boolean;
+  /** подпись под переключателем карты, когда низ закрыт шторкой */
+  noteTop?: boolean;
 }) {
   const [vx, vy, , vh] = view;
   return (
-    <svg viewBox={view.join(" ")} preserveAspectRatio={fill ? "xMidYMin slice" : "xMidYMid meet"}>
+    <svg viewBox={view.join(" ")} aria-hidden="true" preserveAspectRatio={fill ? "xMidYMin slice" : "xMidYMid meet"}>
       <rect x="-40" y="-40" width="480" height="540" fill="var(--color-map-land)" />
       {/* кварталы */}
       <g fill="var(--color-map-block)">
@@ -261,7 +264,7 @@ export function MapArt({
       </text>
       {children}
       {note && (
-        <text x={vx + 12} y={vy + vh - 10} fontSize="8.5" fill="var(--color-map-label)">
+        <text x={noteTop ? vx + 195 : vx + 14} y={noteTop ? vy + 58 : vy + vh - 10} textAnchor={noteTop ? "middle" : "start"} fontSize="8.5" fill="var(--color-map-label)">
           {sample.mapNote}
         </text>
       )}

@@ -29,7 +29,7 @@ export function ZonesScene() {
   };
 
   return (
-    <div ref={ref} className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center lg:gap-16">
+    <div ref={ref} className="grid grid-cols-[minmax(0,1fr)] gap-12 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center lg:gap-16">
       <div className="max-w-xl">
         <h2 id={`${zones.id}-title`} className="h2" data-reveal>
           {zones.title}
@@ -57,7 +57,7 @@ export function ZonesScene() {
 
         <ul className="mt-8 flex flex-wrap gap-3">
           {[zones.arrive, zones.leave].map((t) => (
-            <li key={t} className="inline-flex items-center gap-2 rounded-[var(--radius-control)] bg-white px-4 py-2.5 font-medium shadow-[var(--shadow-card)]">
+            <li key={t} className="inline-flex items-center gap-2 rounded-[var(--radius-control)] bg-white px-4 py-2.5 shadow-[var(--shadow-card)]">
               <Bell className="size-[1.125rem] text-blue-600" strokeWidth={2} aria-hidden="true" />
               {t}
             </li>
@@ -66,7 +66,7 @@ export function ZonesScene() {
       </div>
 
       <div className="relative mx-auto flex items-end justify-center">
-        <div className="absolute top-10 right-[58%] hidden w-[14.5rem] -rotate-6 opacity-95 sm:block" aria-hidden="true">
+        <div className="absolute top-10 right-[58%] hidden w-[14.5rem] -rotate-6 sm:block" aria-hidden="true">
           <Phone label="" hidden>
             <ZonesScreen />
           </Phone>

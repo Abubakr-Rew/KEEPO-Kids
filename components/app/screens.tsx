@@ -173,7 +173,7 @@ export function LiveMapScreen({
       <Head title="Живая карта" back={false} end={<span className="scr-iconbtn scr-iconbtn--blue"><ShieldCheck strokeWidth={1.8} /></span>} />
       <ChildChip badge={<span className="scr-badge scr-badge--live">Live GPS · 12 с</span>} />
       <div className="scr-map scr-map--fill" style={{ marginTop: "calc(10 * var(--u))" }}>
-        <MapArt fill view={[0, 70, 390, 400]}>
+        <MapArt fill noteTop view={[0, 70, 390, 400]}>
           <Places />
           <g className="scr-child" style={{ transform: `translate(${child.x}px, ${child.y}px)` }}>
             <ChildPin x={0} y={0} />
@@ -219,7 +219,7 @@ export function ZonesScreen({ className = "", style }: ScreenProps) {
     <div className={`scr ${className}`} style={style}>
       <StatusBar />
       <Head title="Геозоны" />
-      <p className="scr-sub">Знакомые места — спокойствие автоматически.</p>
+      <p className="scr-sub">Знакомые места: спокойствие автоматически.</p>
       <div className="scr-body">
         <div className="scr-map scr-map--card">
           <MapArt view={[0, 120, 390, 260]} note={false}>
@@ -278,7 +278,7 @@ export function EditZoneScreen({ radius = 150, className = "", style }: ScreenPr
           </span>
         </div>
         <div className="scr-map scr-map--card">
-          <svg viewBox="0 0 350 170">
+          <svg viewBox="0 0 350 170" aria-hidden="true">
             <rect width="350" height="170" fill="var(--color-map-land)" />
             <g fill="var(--color-map-block)">
               <rect x="14" y="14" width="70" height="52" rx="8" />
@@ -489,7 +489,7 @@ export function LastKnownScreen({ className = "", style }: ScreenProps) {
       <div className="scr-sheet">
         <span className="scr-sheet__grip" />
         <div className="scr-row scr-row--between">
-          <span className="scr-h1">Последний раз — в школе</span>
+          <span className="scr-h1">Последний раз в школе</span>
         </div>
         <span className="scr-row" style={{ gap: "calc(8 * var(--u))" }}>
           <span className="scr-badge scr-badge--amber scr-badge--caps">Не в сети</span>

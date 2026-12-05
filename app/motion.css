@@ -8,7 +8,8 @@
 /* ── Появление: лёгкий fade с размытием ── */
 @keyframes rise-in {
   from {
-    opacity: 0;
+    /* 0.01, а не 0: заголовок с первого кадра считается видимым (LCP) */
+    opacity: 0.01;
     transform: translateY(12px);
     filter: blur(8px);
   }
@@ -199,7 +200,7 @@ html.js [data-reveal]:not(.is-in) {
   display: inline-flex;
   align-items: center;
   gap: var(--space-2);
-  padding: 0.375rem 0.75rem 0.375rem 0.375rem;
+  padding: var(--space-1) var(--space-3) var(--space-1) var(--space-1);
   border-radius: var(--radius-pill);
   background: var(--color-white);
   box-shadow: var(--shadow-float);
@@ -210,7 +211,7 @@ html.js [data-reveal]:not(.is-in) {
 }
 
 .orbit-chip--live {
-  padding-left: 0.75rem;
+  padding-left: var(--space-3);
   background: var(--color-mint);
   color: var(--color-green);
 }
@@ -229,7 +230,7 @@ html.js [data-reveal]:not(.is-in) {
   display: inline-flex;
   align-items: center;
   gap: var(--space-2);
-  padding: 0.3125rem 0.75rem 0.3125rem 0.3125rem;
+  padding: var(--space-1) var(--space-3) var(--space-1) var(--space-1);
   border-radius: var(--radius-control);
   background: var(--color-white);
   box-shadow: var(--shadow-float);
@@ -270,7 +271,7 @@ html.js [data-reveal]:not(.is-in) {
 
 .orbit-radius {
   display: inline-block;
-  padding: 0.25rem 0.625rem;
+  padding: var(--space-1) var(--space-2);
   border-radius: var(--radius-sm);
   background: var(--color-white);
   box-shadow: var(--shadow-scr);
@@ -283,7 +284,6 @@ html.js [data-reveal]:not(.is-in) {
 .orbit-text {
   font-size: 4.2px;
   font-weight: 600;
-  letter-spacing: 0.08em;
   fill: var(--color-muted);
 }
 
@@ -309,7 +309,7 @@ html.js [data-reveal]:not(.is-in) {
     font-size: 0.8125rem;
   }
   .orbit-place {
-    padding-right: 0.5rem;
+    padding-right: var(--space-2);
   }
   .orbit-place__icon {
     width: 1.625rem;
@@ -328,7 +328,7 @@ html.js [data-reveal]:not(.is-in) {
 }
 
 .note-pop {
-  animation: note-pop 600ms var(--ease-spring) 650ms both;
+  animation: note-pop 600ms var(--ease-out) 650ms both;
 }
 
 /* пунктир маршрута прорисовывается по --draw (0…1) */
@@ -357,14 +357,14 @@ html.js [data-reveal]:not(.is-in) {
 }
 
 .verdict-in {
-  animation: verdict-in 500ms var(--ease-spring) 450ms both;
+  animation: verdict-in 500ms var(--ease-out) 450ms both;
 }
 
 /* шкала дня: тревога загорается после обычных событий */
 .day-alert {
   transition:
     opacity 600ms var(--ease-out),
-    transform 600ms var(--ease-spring);
+    transform 600ms var(--ease-out);
 }
 
 .day-alert.is-waiting {

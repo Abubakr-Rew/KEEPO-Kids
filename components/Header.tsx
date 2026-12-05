@@ -41,7 +41,7 @@ export function Header() {
               <li key={l.href}>
                 <a
                   href={l.href}
-                  className="inline-flex min-h-11 items-center rounded-[var(--radius-sm)] px-3.5 text-[0.9375rem] font-medium text-muted transition-colors duration-150 hover:bg-bg hover:text-navy"
+                  className="inline-flex min-h-11 items-center rounded-[var(--radius-sm)] px-3.5 text-[0.9375rem] text-muted transition-colors duration-150 hover:bg-bg hover:text-navy"
                 >
                   {l.label}
                 </a>
@@ -75,7 +75,7 @@ export function Header() {
               <a
                 href={l.href}
                 onClick={() => setOpen(false)}
-                className="flex min-h-12 items-center border-b border-line text-lg font-medium text-navy"
+                className="flex min-h-12 items-center border-b border-line text-lg text-navy"
               >
                 {l.label}
               </a>

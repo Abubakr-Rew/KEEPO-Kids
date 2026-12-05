@@ -65,19 +65,19 @@ export function AiScene() {
   const toneWord = { ok: "Всё в порядке", routine: "По распорядку", alert: "Тревога" }[state.tone];
 
   return (
-    <div className="mt-10 grid gap-10 lg:mt-14 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center lg:gap-16">
+    <div className="mt-10 grid grid-cols-[minmax(0,1fr)] gap-10 lg:mt-14 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center lg:gap-16">
       <div className="min-w-0">
         <p id="ai-pick" className="font-semibold text-on-navy">
           {ai.pickLabel}
         </p>
-        <div role="group" aria-labelledby="ai-pick" className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3">
+        <div role="group" aria-labelledby="ai-pick" className="mt-3 grid grid-cols-1 gap-2 min-[26rem]:grid-cols-2 sm:grid-cols-3">
           {ai.states.map((s) => (
             <button
               key={s.key}
               type="button"
               aria-pressed={s.key === key}
               onClick={() => setKey(s.key as StateKey)}
-              className="flex min-h-12 cursor-pointer items-center gap-2.5 rounded-[var(--radius-control)] border border-navy-line bg-navy-raised px-3.5 text-left text-[0.9375rem] font-medium text-on-navy transition-colors duration-150 hover:border-on-navy-soft aria-pressed:border-white aria-pressed:bg-white aria-pressed:text-navy"
+              className="flex min-h-12 cursor-pointer items-center gap-2.5 rounded-[var(--radius-control)] border border-navy-line bg-navy-raised px-3.5 text-left text-[0.9375rem] whitespace-nowrap text-on-navy transition-colors duration-150 hover:border-on-navy-soft aria-pressed:border-white aria-pressed:bg-white aria-pressed:text-navy"
             >
               <Icon name={s.icon} className="size-5 shrink-0" />
               {s.label}

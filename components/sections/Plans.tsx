@@ -14,21 +14,19 @@ export function Plans() {
           <p className="max-w-sm text-muted">{plans.note}</p>
         </div>
 
-        <ul className="mt-10 grid gap-4 md:grid-cols-3">
+        <ul className="mt-10 grid gap-4 md:grid-cols-[minmax(0,1fr)_minmax(0,1.35fr)_minmax(0,1fr)] md:items-start">
           {plans.items.map((p, i) => (
             <li
               key={p.title}
               data-reveal
               style={{ "--i": i } as CSSProperties}
-              className={`card flex flex-col p-6 ${"price" in p ? "ring-2 ring-pale-strong" : ""}`}
+              className={`card flex flex-col p-6 ${"price" in p ? "ring-2 ring-pale-strong md:p-8" : ""}`}
             >
-              <div className="flex items-center justify-between gap-3">
-                <span className="icon-tile">
-                  <Icon name={p.icon} className="size-5" />
-                </span>
-                <span className="badge badge--plan">{plans.badge}</span>
-              </div>
-              <h3 className="mt-5 text-[length:var(--text-title)] font-semibold">{p.title}</h3>
+              <span className="badge badge--plan self-start">{plans.badge}</span>
+              <h3 className="mt-4 flex items-center gap-2.5 text-[length:var(--text-title)] font-semibold">
+                <Icon name={p.icon} className="size-5 shrink-0 text-blue-600" />
+                {p.title}
+              </h3>
               {"price" in p && <p className="mt-1 text-2xl font-bold tracking-[-0.02em] text-blue-600">{p.price}</p>}
               <p className="mt-2 text-muted">{p.text}</p>
               {p.list.length > 0 && (

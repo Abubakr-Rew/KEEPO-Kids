@@ -64,10 +64,10 @@ export function PairScene() {
       <button
         type="button"
         onClick={() => (prefersReducedMotion() ? setListed((v) => !v) : play())}
-        className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-[var(--radius-sm)] px-3 font-semibold text-blue-600 transition-colors hover:text-blue-700"
+        className="inline-flex min-h-11 cursor-pointer items-center gap-2 whitespace-nowrap rounded-[var(--radius-sm)] px-3 font-semibold text-blue-600 transition-colors hover:text-blue-700"
       >
         <RotateCcw className="size-4" strokeWidth={2} aria-hidden="true" />
-        Показать подключение ещё раз
+        Показать ещё раз
       </button>
     </div>
   );

@@ -32,7 +32,7 @@ export function Day() {
         <DayScene />
 
         <div
-          className="on-navy mt-14 grid items-center gap-8 rounded-[var(--radius-block)] bg-navy p-7 text-on-navy sm:p-10 lg:mt-20 lg:grid-cols-[auto_minmax(0,1fr)] lg:gap-14 lg:p-12"
+          className="on-navy mt-14 grid grid-cols-[minmax(0,1fr)] items-center gap-8 rounded-[var(--radius-block)] bg-navy p-7 text-on-navy sm:p-10 lg:mt-20 lg:grid-cols-[auto_minmax(0,1fr)] lg:gap-14 lg:p-12"
           data-reveal
         >
           <LeftZoneArt />

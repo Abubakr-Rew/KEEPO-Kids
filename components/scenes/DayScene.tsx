@@ -32,14 +32,14 @@ export function DayScene() {
   });
 
   return (
-    <div className="mt-12 grid gap-10 lg:mt-16 lg:grid-cols-[auto_minmax(0,1fr)] lg:items-center lg:gap-16">
+    <div className="mt-12 grid grid-cols-[minmax(0,1fr)] gap-10 lg:mt-16 lg:grid-cols-[auto_minmax(0,1fr)] lg:items-center lg:gap-16">
       <div className="flex flex-col items-center gap-4">
         <div ref={phoneRef} className="w-[16rem] sm:w-[17rem]">
           <Phone label={day.phoneLabel}>
             <HistoryScreen stamps={stamps} />
           </Phone>
         </div>
-        <span className="badge badge--plan">{day.historyPlan}</span>
+        <span className="badge badge--plan text-center whitespace-normal">{day.historyPlan}</span>
       </div>
 
       <div ref={scaleRef} className="min-w-0">
@@ -50,7 +50,7 @@ export function DayScene() {
           {day.phases.map((ph, i) => (
             <span
               key={ph}
-              className="rounded-[var(--radius-sm)] bg-white px-3 py-1.5 text-center text-sm font-medium text-muted"
+              className="rounded-[var(--radius-sm)] bg-white px-3 py-1.5 text-center text-sm text-muted"
               style={{ gridColumn: `span ${PHASE_SPAN[i]}` }}
             >
               {ph}

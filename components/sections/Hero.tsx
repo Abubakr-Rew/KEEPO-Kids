@@ -32,7 +32,7 @@ export function Hero() {
             </a>
           </div>
 
-          <ul className="hero-in mt-8 grid gap-2.5 text-[0.9375rem] font-medium sm:grid-cols-3 sm:gap-4" style={d(520)}>
+          <ul className="hero-in mt-8 grid gap-2.5 text-[0.9375rem] sm:grid-cols-3 sm:gap-4" style={d(520)}>
             {hero.facts.map((f) => (
               <li key={f} className="flex items-start gap-2">
                 <Check className="mt-0.5 size-[1.125rem] shrink-0 text-green" strokeWidth={2.5} aria-hidden="true" />
