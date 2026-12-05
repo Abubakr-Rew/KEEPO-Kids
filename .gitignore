@@ -5,3 +5,5 @@ next-env.d.ts
 *.tsbuildinfo
 .DS_Store
 .env*.local
+.claude/settings.local.json
+.impeccable/config.local.json
