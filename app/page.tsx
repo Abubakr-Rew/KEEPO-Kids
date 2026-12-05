@@ -10,7 +10,6 @@ import { Formats } from "@/components/sections/Formats";
 import { AppFeatures } from "@/components/sections/AppFeatures";
 import { Plans } from "@/components/sections/Plans";
 import { Mission } from "@/components/sections/Mission";
-import { Team } from "@/components/sections/Team";
 import { Contact } from "@/components/sections/Contact";
 import { Footer } from "@/components/sections/Footer";
 
@@ -34,7 +33,6 @@ export default function Home() {
         <AppFeatures />
         <Plans />
         <Mission />
-        <Team />
         <Contact />
       </main>
       <Footer />

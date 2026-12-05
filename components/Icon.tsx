@@ -13,7 +13,6 @@ import {
   PersonWalking,
   Radar,
   Route,
-  Send,
   Siren,
   Smartphone,
   Tag,
@@ -70,7 +69,6 @@ const map: Record<IconKey, LucideIcon | typeof InstagramGlyph> = {
   building: Building2,
   mail: Mail,
   instagram: InstagramGlyph,
-  telegram: Send,
 };
 
 export function Icon({ name, ...props }: { name: IconKey } & LucideProps) {

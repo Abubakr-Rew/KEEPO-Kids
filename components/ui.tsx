@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-/** Подсвечивает плейсхолдеры вида [EMAIL], чтобы их было видно на странице. */
+/** Подсвечивает плейсхолдеры вида [ФОТО УСТРОЙСТВА], чтобы их было видно на странице. */
 export function Ph({ children }: { children: string }) {
   const parts = children.split(/(\[[^\]]+\])/g).filter(Boolean);
   return (

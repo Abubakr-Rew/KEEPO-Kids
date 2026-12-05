@@ -26,8 +26,7 @@ export type IconKey =
   | "device"
   | "building"
   | "mail"
-  | "instagram"
-  | "telegram";
+  | "instagram";
 
 export const site = {
   name: "KEEPO Kids",
@@ -47,7 +46,6 @@ export const nav = {
     { href: "#formats", label: "Форматы" },
     { href: "#app", label: "Приложение" },
     { href: "#plans", label: "Планы" },
-    { href: "#team", label: "Команда" },
   ],
   cta: { href: "#contact", label: "Связаться" },
   skipLink: "Перейти к содержанию",
@@ -319,31 +317,21 @@ export const mission = {
   author: "Команда KEEPO",
 };
 
-export const team = {
-  id: "team",
-  title: "Команда",
-  lead: "Проект команды Enactus.",
-  // role: пустая строка, если роль не нужна; [РОЛЬ] — плейсхолдер, который стоит заполнить
-  members: [
-    { name: "Абубакр Талантбеков", role: "Координатор проекта" },
-    { name: "Асема", role: "[РОЛЬ]" },
-    { name: "Айто", role: "[РОЛЬ]" },
-    { name: "Исламбек", role: "[РОЛЬ]" },
-    { name: "Белек", role: "[РОЛЬ]" },
-    { name: "Ажар Шаикова", role: "[РОЛЬ]" },
-  ],
-};
-
 export const contact = {
   id: "contact",
   title: "Давайте поговорим",
   text: "Хотите узнать о проекте больше, предложить сотрудничество или поддержать команду? Напишите нам.",
-  // Заполните value и href. Пример: { value: "hello@keepo.kg", href: "mailto:hello@keepo.kg" }
+  // href "http…" открывается в новой вкладке; iconLabel — подпись иконки для скринридеров
   channels: [
-    { icon: "mail" as IconKey, label: "Почта", value: "[EMAIL]", href: "" },
-    { icon: "instagram" as IconKey, label: "Instagram", value: "[INSTAGRAM]", href: "" },
-    { icon: "telegram" as IconKey, label: "Telegram", value: "[TELEGRAM]", href: "" },
-  ],
+    { icon: "mail" as IconKey, label: "Почта", value: "keepoenactus@gmail.com", href: "mailto:keepoenactus@gmail.com" },
+    {
+      icon: "instagram" as IconKey,
+      label: "Instagram",
+      value: "@keepo_kg",
+      href: "https://www.instagram.com/keepo_kg/",
+      iconLabel: "Instagram KEEPO",
+    },
+  ] as { icon: IconKey; label: string; value: string; href: string; iconLabel?: string }[],
   placeholderHint: "Контакт скоро появится",
 };
 

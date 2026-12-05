@@ -22,7 +22,10 @@ export function Contact() {
             {contact.channels.map((c) => {
               const inner = (
                 <>
-                  <span className="grid size-11 shrink-0 place-items-center rounded-full bg-on-navy text-navy">
+                  <span
+                    className="grid size-11 shrink-0 place-items-center rounded-full bg-on-navy text-navy"
+                    {...(c.iconLabel ? { role: "img", "aria-label": c.iconLabel } : {})}
+                  >
                     <Icon name={c.icon} className="size-5" />
                   </span>
                   <span className="min-w-0 flex-1">
