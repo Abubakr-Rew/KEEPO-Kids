@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Menu, X } from "lucide-react";
 import { nav } from "@/content";
-import { Logo } from "./Logo";
+import { Logo } from "./brand/Logo";
 
 export function Header() {
   const [open, setOpen] = useState(false);
@@ -29,14 +29,10 @@ export function Header() {
   }, [open]);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-surface">
+    <header className="sticky top-0 z-40 border-b border-line bg-white/95 backdrop-blur-sm">
       <div className="container-page flex h-16 items-center justify-between gap-4 lg:h-[4.5rem]">
-        <a
-          href="#top"
-          className="-m-2 flex min-h-11 items-center p-2"
-          aria-label="KEEPO Kids — на главную"
-        >
-          <Logo />
+        <a href="#top" className="-m-2 flex min-h-11 items-center p-2" aria-label="KEEPO Kids — на главную">
+          <Logo className="h-8 w-auto lg:h-9" />
         </a>
 
         <nav aria-label="Основная навигация" className="hidden lg:block">
@@ -45,7 +41,7 @@ export function Header() {
               <li key={l.href}>
                 <a
                   href={l.href}
-                  className="inline-flex min-h-11 items-center rounded-full px-3.5 text-[0.9375rem] font-semibold text-ink-soft transition-colors duration-150 hover:bg-mist hover:text-ink"
+                  className="inline-flex min-h-11 items-center rounded-[var(--radius-sm)] px-3.5 text-[0.9375rem] font-medium text-muted transition-colors duration-150 hover:bg-bg hover:text-navy"
                 >
                   {l.label}
                 </a>
@@ -61,7 +57,7 @@ export function Header() {
           <button
             ref={toggleRef}
             type="button"
-            className="inline-flex size-11 cursor-pointer items-center justify-center rounded-full text-ink transition-colors hover:bg-mist lg:hidden"
+            className="inline-flex size-11 cursor-pointer items-center justify-center rounded-[var(--radius-sm)] text-navy transition-colors hover:bg-bg lg:hidden"
             aria-expanded={open}
             aria-controls="mobile-menu"
             aria-label={open ? nav.menuClose : nav.menuOpen}
@@ -72,19 +68,14 @@ export function Header() {
         </div>
       </div>
 
-      <nav
-        id="mobile-menu"
-        aria-label="Меню"
-        hidden={!open}
-        className="border-t border-line bg-surface lg:hidden"
-      >
+      <nav id="mobile-menu" aria-label="Меню" hidden={!open} className="border-t border-line bg-white lg:hidden">
         <ul className="container-page flex flex-col py-3">
           {nav.links.map((l) => (
             <li key={l.href}>
               <a
                 href={l.href}
                 onClick={() => setOpen(false)}
-                className="flex min-h-12 items-center border-b border-line/70 text-lg font-semibold text-ink"
+                className="flex min-h-12 items-center border-b border-line text-lg font-medium text-navy"
               >
                 {l.label}
               </a>

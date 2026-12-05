@@ -1,82 +1,48 @@
 import type { CSSProperties } from "react";
 import { ArrowRight, Check } from "lucide-react";
 import { hero } from "@/content";
-import { LogoMark } from "../Logo";
-import { MapScreen } from "../MapScreen";
-import { HeroStage } from "../motion/HeroStage";
-import { HeroWaves } from "../Wave";
+import { HeroOrbit } from "../scenes/HeroOrbit";
 
 const d = (ms: number) => ({ "--d": `${ms}ms` }) as CSSProperties;
 
-/** Слово, которое подчёркивает прорисованная линия. */
-const KEY = "понимает";
-
 export function Hero() {
-  const words = hero.title.split(" ");
   return (
-    <section id="top" aria-labelledby="hero-title" className="relative isolate overflow-x-clip">
-      <HeroWaves />
-      <div className="container-page grid items-center gap-10 pt-8 pb-12 sm:pt-12 lg:grid-cols-[1.02fr_0.98fr] lg:gap-6 lg:pt-12 lg:pb-16">
-        <div>
-          <p lang="en" className="kk-in inline-flex items-center gap-2 rounded-full bg-surface py-1.5 pr-4 pl-1.5 font-display text-[0.9375rem] font-extrabold text-navy shadow-control" style={d(0)}>
-            <LogoMark className="size-6" />
-            {hero.slogan}
-          </p>
-
+    <section id="top" aria-labelledby="hero-title" className="relative overflow-x-clip">
+      <div className="container-page grid items-center gap-4 pt-8 sm:pt-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:gap-8 lg:pt-6">
+        <div className="max-w-xl">
           <h1
             id="hero-title"
-            className="mt-5 text-[length:var(--text-display)] leading-[1.04] font-extrabold tracking-[-0.025em]"
+            className="hero-in text-[length:var(--text-display)] leading-[1.06] font-bold tracking-[-0.035em]"
+            style={d(100)}
           >
-            {/* каждое слово выезжает из-под маски */}
-            <span className="kk-words">
-              {words.map((w, i) => (
-                <span key={`${w}-${i}`}>
-                  <span className={`kk-mask ${w.startsWith(KEY) ? "kk-key" : ""}`}>
-                    <span className="kk-word" style={{ "--i": i } as CSSProperties}>
-                      {w}
-                    </span>
-                    {w.startsWith(KEY) && (
-                      <svg className="kk-underline" viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-                        <path d="M4 13 C 46 5, 92 4, 132 9 S 186 15, 196 7" pathLength={1} />
-                      </svg>
-                    )}
-                  </span>
-                  {i < words.length - 1 ? " " : ""}
-                </span>
-              ))}
-            </span>
+            {hero.title}
           </h1>
 
-          <p className="lead kk-in mt-6" style={d(700)}>
+          <p className="lead hero-in mt-5" style={d(260)}>
             {hero.text}
           </p>
 
-          <div className="kk-in mt-8 flex flex-col gap-3 sm:flex-row" style={d(820)}>
-            <a href={hero.primaryCta.href} className="btn btn-primary kk-shine group">
-              <span>{hero.primaryCta.label}</span>
-              <ArrowRight
-                className="size-[1.125rem] transition-transform duration-200 motion-safe:group-hover:translate-x-1"
-                aria-hidden="true"
-              />
+          <div className="hero-in mt-8 flex flex-col gap-3 sm:flex-row" style={d(400)}>
+            <a href={hero.primaryCta.href} className="btn btn-primary">
+              {hero.primaryCta.label}
+              <ArrowRight className="btn__arrow size-[1.125rem]" strokeWidth={2} aria-hidden="true" />
             </a>
-            <a href={hero.secondaryCta.href} className="btn btn-ghost">
+            <a href={hero.secondaryCta.href} className="btn btn-secondary">
               {hero.secondaryCta.label}
             </a>
           </div>
 
-          <ul className="kk-in mt-9 grid gap-3 text-[0.9375rem] leading-snug font-semibold sm:grid-cols-3 sm:gap-6" style={d(940)}>
+          <ul className="hero-in mt-8 grid gap-2.5 text-[0.9375rem] font-medium sm:grid-cols-3 sm:gap-4" style={d(520)}>
             {hero.facts.map((f) => (
               <li key={f} className="flex items-start gap-2">
-                <Check className="mt-px size-[1.125rem] shrink-0 text-navy" strokeWidth={2.5} aria-hidden="true" />
+                <Check className="mt-0.5 size-[1.125rem] shrink-0 text-green" strokeWidth={2.5} aria-hidden="true" />
                 {f}
               </li>
             ))}
           </ul>
         </div>
 
-        <HeroStage>
-          <MapScreen />
-        </HeroStage>
+        <HeroOrbit />
       </div>
     </section>
   );
