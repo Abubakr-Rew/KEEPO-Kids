@@ -16,7 +16,7 @@ export function Solution() {
           </blockquote>
         </figure>
 
-        <div className="mt-14 overflow-hidden rounded-[var(--radius-lg)] border border-line bg-surface lg:mt-20" data-reveal>
+        <div className="kk-spot mt-14 overflow-hidden rounded-[var(--radius-lg)] border border-line bg-surface lg:mt-20" data-reveal>
           <table className="w-full border-collapse text-left text-[0.9375rem] sm:text-base">
             <caption className="sr-only">{c.caption}</caption>
             <thead>

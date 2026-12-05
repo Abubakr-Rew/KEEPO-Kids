@@ -87,12 +87,15 @@ export function MapScreen() {
           />
           <circle cx="44" cy="268" r="4.5" fill="var(--color-map-road)" stroke="var(--color-teal)" strokeWidth="2" />
           {/* ребёнок */}
-          <circle className="ping" cx="152" cy="165" r="15" fill="var(--color-teal)" />
+          {/* расходящиеся круги-пульс */}
+          <circle className="kk-pulse" cx="152" cy="165" r="15" fill="var(--color-teal)" />
+          <circle className="kk-pulse kk-pulse--2" cx="152" cy="165" r="15" fill="var(--color-teal)" />
           <circle cx="152" cy="165" r="12.5" fill="var(--color-map-road)" />
           <circle cx="152" cy="165" r="9.5" fill="var(--color-teal)" />
           <circle cx="152" cy="165" r="3.75" fill="var(--color-sun)" />
           {/* подпись геозоны */}
           <g transform="translate(156 108)">
+            <g className="kk-pin">
             <rect x="-30" y="-12" width="60" height="24" rx="12" fill="var(--color-surface)" stroke="var(--color-line-strong)" />
             <text
               textAnchor="middle"
@@ -104,6 +107,7 @@ export function MapScreen() {
             >
               {m.zoneName}
             </text>
+            </g>
           </g>
         </svg>
 
@@ -130,20 +134,20 @@ export function MapScreen() {
           </span>
         </div>
 
-        <p className="mt-3 flex items-center gap-2 rounded-xl bg-teal-wash px-3 py-2.5 text-[0.9375rem] font-semibold text-teal">
+        <p style={{ "--i": 0 } as React.CSSProperties} className="kk-row mt-3 flex items-center gap-2 rounded-xl bg-teal-wash px-3 py-2.5 text-[0.9375rem] font-semibold text-teal">
           <PersonWalking className="size-[1.125rem] shrink-0" strokeWidth={1.75} />
           {m.statusLine}
         </p>
 
         <dl className="mt-1 text-[0.8125rem]">
-          <div className="flex items-center justify-between gap-3 border-b border-line py-2.5">
+          <div style={{ "--i": 1 } as React.CSSProperties} className="kk-row flex items-center justify-between gap-3 border-b border-line py-2.5">
             <dt className="flex items-center gap-2 text-ink-soft">
               <Radar className="size-4" strokeWidth={1.75} />
               {m.zoneLabel}
             </dt>
             <dd className="font-semibold text-teal">{m.zoneStatus}</dd>
           </div>
-          <div className="flex items-center justify-between gap-3 border-b border-line py-2.5">
+          <div style={{ "--i": 2 } as React.CSSProperties} className="kk-row flex items-center justify-between gap-3 border-b border-line py-2.5">
             <dt className="flex items-center gap-2 text-ink-soft">
               <BatteryMedium className="size-4" strokeWidth={1.75} />
               {m.batteryLabel}
@@ -155,7 +159,7 @@ export function MapScreen() {
               <span className="num">{m.batteryValue}%</span>
             </dd>
           </div>
-          <div className="flex items-center justify-between gap-3 py-2.5">
+          <div style={{ "--i": 3 } as React.CSSProperties} className="kk-row flex items-center justify-between gap-3 py-2.5">
             <dt className="flex items-center gap-2 text-ink-soft">
               <Siren className="size-4" strokeWidth={1.75} />
               {m.sosLabel}

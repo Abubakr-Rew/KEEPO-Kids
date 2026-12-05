@@ -19,7 +19,7 @@ export function Plans() {
             return (
               <li
                 key={p.title}
-                className={`flex flex-col rounded-[var(--radius-lg)] bg-surface p-6 sm:p-7 ${
+                className={`kk-spot flex flex-col rounded-[var(--radius-lg)] bg-surface p-6 sm:p-7 ${
                   featured ? "ring-2 ring-teal" : "ring-1 ring-line"
                 }`}
                 data-reveal

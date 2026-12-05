@@ -79,7 +79,18 @@ export const hero = {
     sosStatus: "Нет сигналов",
     tabs: ["Карта", "Геозоны", "Уведомления"],
   },
+  // Стикеры вокруг телефона в первом экране (значения из макета выше)
+  stickers: {
+    zone: "В зоне «Школа»",
+    battery: "Заряд 78%",
+    formats: ["Клипса", "Браслет", "Кулон"],
+  },
+  // Круговая надпись за телефоном (декоративная, скрыта от скринридеров)
+  ring: "KEEPO Kids · Stay Safe · Stay Connected · ",
 };
+
+// Бегущая лента под первым экраном (декоративная: всё это есть в секциях ниже)
+export const marquee = ["AI на устройстве", "Геозоны", "SOS-сигнал", "Карта в реальном времени", "Клипса", "Браслет", "Кулон"];
 
 export const problem = {
   id: "problem",
@@ -172,6 +183,24 @@ export const ai = {
     { icon: "transport" as IconKey, label: "Едет в транспорте" },
     { icon: "detached" as IconKey, label: "Устройство сорвали" },
   ],
+  // Скролл-история: что видит родитель при каждом состоянии и приходит ли тревога.
+  // alarm: "no" — тревоги нет, "yes" — тревога, "routine" — только вне обычного распорядка.
+  story: {
+    lead: "Листайте: трекер узнаёт состояние, а приложение решает, нужна ли тревога.",
+    screenTitle: "Сейчас",
+    alarmTitle: "Тревога",
+    calm: "Тревоги нет",
+    routineNote: "Уведомление придёт, только если это вне обычного распорядка",
+    steps: [
+      { icon: "standing" as IconKey, label: "Стоит", parentSees: "Ребёнок стоит", alarm: "no", text: "Ребёнок на месте. GPS выключен, тревоги нет." },
+      { icon: "walking" as IconKey, label: "Идёт", parentSees: "Ребёнок идёт", alarm: "no", text: "Обычная прогулка или дорога в школу. Тревоги нет." },
+      { icon: "running" as IconKey, label: "Бежит", parentSees: "Ребёнок бежит", alarm: "routine", text: "Если это вне обычного распорядка, родитель получит уведомление." },
+      { icon: "fall" as IconKey, label: "Упал", parentSees: "Ребёнок упал", alarm: "yes", text: "Трекер распознаёт падение, и родитель получает тревогу." },
+      { icon: "transport" as IconKey, label: "Едет в транспорте", parentSees: "Ребёнок едет в транспорте", alarm: "no", text: "Трекер распознаёт поездку как отдельное состояние. Тревоги нет." },
+      { icon: "detached" as IconKey, label: "Устройство сорвали", parentSees: "Трекер сорвали", alarm: "yes", text: "Если трекер сорвали, родитель получает тревогу." },
+    ] as { icon: IconKey; label: string; parentSees: string; alarm: "no" | "yes" | "routine"; text: string }[],
+    dotsLabel: "Шаг",
+  },
   battery: {
     title: "GPS работает, только когда нужен",
     text: "Модуль GPS включается только при движении, поэтому батарея держит дольше.",

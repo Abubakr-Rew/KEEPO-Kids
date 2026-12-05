@@ -1,28 +1,59 @@
+import type { CSSProperties } from "react";
 import { ArrowRight, Check } from "lucide-react";
 import { hero } from "@/content";
+import { LogoMark } from "../Logo";
 import { MapScreen } from "../MapScreen";
+import { HeroStage } from "../motion/HeroStage";
+
+const d = (ms: number) => ({ "--d": `${ms}ms` }) as CSSProperties;
+
+/** Слово, которое подчёркивает прорисованная линия. */
+const KEY = "понимает";
 
 export function Hero() {
+  const words = hero.title.split(" ");
   return (
-    <section id="top" aria-labelledby="hero-title" className="relative overflow-hidden">
-      <div className="container-page grid items-center gap-14 pt-10 pb-16 sm:pt-14 lg:grid-cols-[1.08fr_0.92fr] lg:gap-10 lg:pt-14 lg:pb-20">
+    <section id="top" aria-labelledby="hero-title" className="relative overflow-x-clip">
+      <div className="container-page grid items-center gap-10 pt-8 pb-12 sm:pt-12 lg:grid-cols-[1.02fr_0.98fr] lg:gap-6 lg:pt-12 lg:pb-16">
         <div>
-          <h1
-            id="hero-title"
-            className="text-[length:var(--text-display)] leading-[1.04] font-extrabold tracking-[-0.025em]"
-          >
-            {hero.title}
-          </h1>
-          <p lang="en" className="mt-4 font-display text-[1.375rem] leading-snug font-extrabold text-teal">
+          <p lang="en" className="kk-in inline-flex items-center gap-2 rounded-full bg-teal-wash py-1.5 pr-4 pl-2 font-display text-[0.9375rem] font-extrabold text-teal" style={d(0)}>
+            <LogoMark className="size-6" />
             {hero.slogan}
           </p>
-          <p className="lead mt-5">{hero.text}</p>
 
-          <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-            <a href={hero.primaryCta.href} className="btn btn-primary group">
-              {hero.primaryCta.label}
+          <h1
+            id="hero-title"
+            className="mt-5 text-[length:var(--text-display)] leading-[1.04] font-extrabold tracking-[-0.025em]"
+          >
+            {/* каждое слово выезжает из-под маски */}
+            <span className="kk-words">
+              {words.map((w, i) => (
+                <span key={`${w}-${i}`}>
+                  <span className={`kk-mask ${w.startsWith(KEY) ? "kk-key" : ""}`}>
+                    <span className="kk-word" style={{ "--i": i } as CSSProperties}>
+                      {w}
+                    </span>
+                    {w.startsWith(KEY) && (
+                      <svg className="kk-underline" viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+                        <path d="M4 13 C 46 5, 92 4, 132 9 S 186 15, 196 7" pathLength={1} />
+                      </svg>
+                    )}
+                  </span>
+                  {i < words.length - 1 ? " " : ""}
+                </span>
+              ))}
+            </span>
+          </h1>
+
+          <p className="lead kk-in mt-6" style={d(700)}>
+            {hero.text}
+          </p>
+
+          <div className="kk-in mt-8 flex flex-col gap-3 sm:flex-row" style={d(820)}>
+            <a href={hero.primaryCta.href} className="btn btn-primary kk-shine group">
+              <span>{hero.primaryCta.label}</span>
               <ArrowRight
-                className="size-[1.125rem] transition-transform duration-200 motion-safe:group-hover:translate-x-0.5"
+                className="size-[1.125rem] transition-transform duration-200 motion-safe:group-hover:translate-x-1"
                 aria-hidden="true"
               />
             </a>
@@ -31,8 +62,7 @@ export function Hero() {
             </a>
           </div>
 
-          {/* три факта: ровная строка из трёх колонок, без одинокого пункта */}
-          <ul className="mt-10 grid gap-3 text-[0.9375rem] leading-snug font-semibold sm:grid-cols-3 sm:gap-6">
+          <ul className="kk-in mt-9 grid gap-3 text-[0.9375rem] leading-snug font-semibold sm:grid-cols-3 sm:gap-6" style={d(940)}>
             {hero.facts.map((f) => (
               <li key={f} className="flex items-start gap-2">
                 <Check className="mt-px size-[1.125rem] shrink-0 text-teal" strokeWidth={2.5} aria-hidden="true" />
@@ -42,9 +72,9 @@ export function Hero() {
           </ul>
         </div>
 
-        <div className="flex justify-center rounded-[var(--radius-xl)] bg-teal-wash px-5 py-8 sm:py-10">
+        <HeroStage>
           <MapScreen />
-        </div>
+        </HeroStage>
       </div>
     </section>
   );

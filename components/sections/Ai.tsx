@@ -2,6 +2,7 @@ import { Satellite } from "lucide-react";
 import { ai } from "@/content";
 import { Icon } from "../Icon";
 import { delay } from "../ui";
+import { AiStory } from "../motion/AiStory";
 
 export function Ai() {
   return (
@@ -47,32 +48,12 @@ export function Ai() {
           ))}
         </ol>
 
-        {/* распознаваемые состояния: строки с линиями, иконка в строку */}
-        <div className="mt-20 grid gap-8 border-t border-line pt-12 lg:mt-28 lg:grid-cols-12 lg:gap-8 lg:pt-16">
-          <h3
-            className="text-[length:var(--text-title)] leading-tight font-extrabold lg:col-span-4"
-            data-reveal
-          >
-            {ai.statesTitle}
-          </h3>
-          <ul className="grid sm:grid-cols-2 sm:gap-x-10 lg:col-span-8">
-            {ai.states.map((s, i) => (
-              <li
-                key={s.label}
-                className="flex min-h-16 items-center gap-4 border-b border-line py-4"
-                data-reveal
-                style={delay(i)}
-              >
-                <Icon name={s.icon} className="size-6 shrink-0 text-teal" />
-                <span className="font-display text-lg leading-snug font-extrabold">{s.label}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
+        {/* скролл-история: состояние → что видит родитель */}
+        <AiStory />
 
         {/* батарея: одно вместилище, два состояния через линию */}
         <div
-          className="mt-20 grid gap-8 rounded-[var(--radius-xl)] bg-mist p-7 sm:p-10 lg:mt-28 lg:grid-cols-[1fr_1.1fr] lg:items-center lg:gap-14 lg:p-14"
+          className="kk-spot mt-20 grid gap-8 rounded-[var(--radius-xl)] bg-mist p-7 sm:p-10 lg:mt-28 lg:grid-cols-[1fr_1.1fr] lg:items-center lg:gap-14 lg:p-14"
           data-reveal
         >
           <div>

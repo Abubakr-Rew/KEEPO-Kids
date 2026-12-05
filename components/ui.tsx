@@ -43,4 +43,4 @@ export function SectionHead({
 }
 
 /** Задержка для поочерёдного появления элементов списка. */
-export const delay = (i: number) => ({ "--reveal-delay": `${i * 70}ms` }) as React.CSSProperties;
+export const delay = (i: number) => ({ "--reveal-delay": `${i * 100}ms` }) as React.CSSProperties;

@@ -17,7 +17,7 @@ export function Logo({ tone = "dark" }: { tone?: "dark" | "light" }) {
   const kids = tone === "dark" ? "text-teal" : "text-sun";
   return (
     <span className="inline-flex items-center gap-2">
-      <LogoMark />
+      <LogoMark className="size-8 kk-logo-mark" />
       <span className={`font-display text-[1.375rem] font-extrabold leading-none tracking-[-0.02em] ${word}`}>
         KEEPO
         <span className={`ml-1 font-extrabold ${kids}`}>Kids</span>

@@ -9,6 +9,7 @@
 @import "tailwindcss";
 @import "./tokens.css";
 @import "./base.css" layer(base);
+@import "./motion.css";
 
 @layer components {
   .container-page {
@@ -53,7 +54,8 @@
       background-color var(--dur-short) var(--ease-out-soft),
       color var(--dur-short) var(--ease-out-soft),
       border-color var(--dur-short) var(--ease-out-soft),
-      transform var(--dur-micro) var(--ease-out-soft);
+      box-shadow var(--dur-short) var(--ease-out-soft),
+      transform var(--dur-short) var(--ease-out-soft);
   }
 
   .btn:active {
@@ -67,6 +69,12 @@
 
   .btn-primary:hover {
     background: var(--color-teal-deep);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lift);
+  }
+
+  .btn-ghost:hover {
+    transform: translateY(-2px);
   }
 
   .btn-ghost {
@@ -92,20 +100,7 @@
 
 /* ---------- Движение ---------- */
 
-/* Появление при прокрутке. Без JS контент виден сразу. */
-.js [data-reveal] {
-  opacity: 0;
-  transform: translateY(14px);
-  transition:
-    opacity var(--dur-long) var(--ease-out-soft),
-    transform var(--dur-long) var(--ease-out-soft);
-  transition-delay: var(--reveal-delay, 0ms);
-}
-
-.js [data-reveal].is-visible {
-  opacity: 1;
-  transform: none;
-}
+/* Появление при прокрутке и всё остальное движение: app/motion.css */
 
 /* Мягкая пульсация метки ребёнка на карте: единственное «живое» движение */
 @keyframes keepo-ping {
@@ -131,12 +126,6 @@
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
-  }
-
-  .js [data-reveal] {
-    opacity: 1;
-    transform: none;
-    transition: none;
   }
 
   .ping {
