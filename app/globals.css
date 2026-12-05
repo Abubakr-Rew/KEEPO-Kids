@@ -1,11 +1,12 @@
 /* Hallmark · shape: scenes · genre: editorial · theme: custom (UI kit KEEPO Kids) · redesign: full · copy: shortened from facts · job: learn and get in touch
- * paper: #F6F8FB · accent: #2A66D9 · display: Inter · body: Inter · hero: phone on a geozone orbit · nav: edge-aligned · footer: mast on navy · signature: the parent app built from the UI kit, each scene drives one real screen (orbit and live map, route history, AI verdict, geozone radius, last known, pairing code)
+ * paper: #F6F8FB with a fine grain, brand surfaces cream #FAEEDA and the logo wave · accent: #2A66D9 · display: Geologica · body: Inter · hero: phone on a geozone orbit · nav: edge-aligned · footer: mast on navy · signature: the parent app built from the UI kit, each scene drives one real screen (orbit and live map, route history, AI verdict, geozone radius, last known, pairing code)
  * axes: light/neo-grotesk/cool · surface: absolute (kit white #FFFFFF cards on #F6F8FB paper) · posture: precise · contrast: pass · fold: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: S, the formats are drawn devices, not photographs of the tracker; the slot waits for real photos */
 /* Hallmark · waive 47b · several phone frames on the page · each scene shows one screen of the KEEPO Kids parent app rebuilt from its UI kit, so the frame carries the product itself */
 /* Hallmark · waive 84 · the parent app is not public yet · its screens are rebuilt in HTML from the team's UI kit with sample data (Айдана, 8 лет) */
 /* Hallmark · waive 26b · no form control and no aria-disabled anywhere on the page · the KEEPO Kids contact block offers only Instagram and mail links, so there is no input to disable */
 /* Hallmark · waive 7b · pure white on cards, the tab bar, sheets and toggles · the KEEPO Kids UI kit specifies white #FFFFFF for every card and bar of the parent app */
+/* Hallmark · waive 80 · drawn SVG scenes: route map, safe zone, three formats, logo tile · the KEEPO Kids owner asked for a set of brand illustrations in the style of the child pin from the logo; the tracker is not photographed yet */
 /* Hallmark · waive 44c · the first screen is the orbit stage, not copy · the phone with the live map and the geozone rings fills the right half of the first screen */
 /* Hallmark · dropped team · the KEEPO Kids owner asked to remove the Team section; Enactus stays as one line in the footer */
 /* Hallmark · dropped #problem, #solution, #app · the final redesign merges problem and solution into «Обычный трекер ставит точку» (#day) and spreads the app features over the scenes */
@@ -35,16 +36,65 @@
 
   .h2 {
     font-size: var(--text-section);
-    line-height: 1.12;
+    line-height: 1.04;
     font-weight: 700;
-    letter-spacing: -0.025em;
+    letter-spacing: -0.03em;
+  }
+
+  /* одно акцентное слово в заголовке */
+  .accent {
+    color: var(--color-blue-600);
+  }
+
+  .on-navy .accent {
+    color: var(--color-signal);
   }
 
   .lead {
     font-size: var(--text-lead);
     line-height: 1.6;
-    color: var(--color-muted);
+    color: var(--color-ink-soft);
     max-width: 36rem;
+  }
+
+  /* «большой момент»: крупная цифра из фактов с подписью */
+  .giant {
+    font-family: var(--font-display);
+    font-size: var(--text-giant);
+    font-weight: 700;
+    line-height: 0.9;
+    letter-spacing: -0.05em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* блоки ниже первого экрана не раскладываются до прокрутки */
+  .cv-auto {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 48rem;
+  }
+
+  /* мягкие пятна света в цветах бренда (крем и небо логотипа) */
+  .hero-glow {
+    background:
+      radial-gradient(40rem 28rem at 6% 0%, color-mix(in srgb, var(--color-cream) 80%, transparent), transparent 70%),
+      radial-gradient(46rem 36rem at 82% 42%, color-mix(in srgb, var(--color-sky) 70%, transparent), transparent 70%);
+  }
+
+  .giant--wide {
+    font-size: clamp(3.25rem, 1.9rem + 4.6vw, 5.75rem);
+  }
+
+  /* карточка, которая «выпрыгивает» из экрана телефона */
+  .pop-card {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-3) var(--space-4) var(--space-3) var(--space-3);
+    border-radius: var(--radius-card);
+    background: var(--color-white);
+    box-shadow: var(--shadow-pop);
+    font-size: var(--text-pop);
+    line-height: 1.3;
   }
 
   .on-navy .lead {

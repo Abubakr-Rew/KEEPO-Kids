@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter } from "next/font/google";
+import { Geologica, Inter } from "next/font/google";
 import { site } from "@/content";
 import "./globals.css";
 
@@ -7,6 +7,13 @@ import "./globals.css";
 const inter = Inter({
   subsets: ["latin", "cyrillic"],
   variable: "--font-inter",
+  display: "swap",
+});
+
+// Geologica для заголовков: геометрия с мягкими окончаниями, как у букв вордмарка KEEPO
+const geologica = Geologica({
+  subsets: ["latin", "cyrillic"],
+  variable: "--font-geologica",
   display: "swap",
 });
 
@@ -38,7 +45,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="ru" className={inter.variable} suppressHydrationWarning>
+    <html lang="ru" className={`${inter.variable} ${geologica.variable}`} suppressHydrationWarning>
       <head>
         {/* Анимации появления включаются, только если JS доступен: без JS всё видно сразу */}
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />

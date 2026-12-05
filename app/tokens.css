@@ -58,7 +58,7 @@
   --color-avatar-shirt: #cdead9;
   --color-avatar-mouth: #8a4f43;
 
-  /* логотип: кремовый и золотистый живут только внутри значка */
+  /* логотип */
   --color-logo-navy: #1b3a57;
   --color-logo-sky: #cee9fc;
   --color-logo-wave: #b6daf4;
@@ -67,14 +67,26 @@
   --color-logo-kids: #1e6a96;
   --color-logo-pin: #ffffff;
 
-  /* шрифт: Inter, как в kit */
+  /* бренд-поверхности сайта: тепло и волна логотипа (интерфейс приложения остаётся в цветах kit) */
+  --color-cream: #faeeda;
+  --color-cream-deep: #f1dcb8;
+  --color-sky: #cee9fc;
+  --color-wave: #b6daf4;
+  --color-gold: #ae9458;
+  /* текст абзацев: navy с прозрачностью 78% (на bg 7.4:1, на креме 7.1:1) */
+  --color-ink-soft: rgb(24 45 75 / 0.78);
+
+  /* шрифты: Geologica для заголовков, Inter для текста и экранов приложения (как в kit) */
   --font-sans: var(--font-inter), system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: var(--font-geologica), var(--font-inter), system-ui, sans-serif;
 
   /* шкала текста */
-  --text-display: clamp(2.375rem, 1.55rem + 3.1vw, 3.75rem);
-  --text-section: clamp(1.875rem, 1.35rem + 2vw, 2.75rem);
-  --text-title: clamp(1.1875rem, 1.1rem + 0.35vw, 1.375rem);
-  --text-lead: clamp(1.0625rem, 1.02rem + 0.2vw, 1.1875rem);
+  --text-display: clamp(2.375rem, 1.5rem + 3.1vw, 3.75rem);
+  --text-section: clamp(2rem, 1.3rem + 2.7vw, 3.375rem);
+  --text-title: clamp(1.25rem, 1.15rem + 0.4vw, 1.5rem);
+  --text-lead: clamp(1.0625rem, 1.03rem + 0.15vw, 1.125rem);
+  --text-giant: clamp(4.5rem, 2.6rem + 7vw, 8.5rem);
+  --text-pop: clamp(0.9375rem, 0.9rem + 0.15vw, 1.0625rem);
 
   /* радиусы kit: карточки 18 px */
   --radius-sm: 10px;
@@ -88,6 +100,7 @@
   --shadow-float: 0 2px 4px rgb(24 45 75 / 0.06), 0 10px 22px -10px rgb(24 45 75 / 0.3);
   --shadow-device: 0 2px 6px rgb(24 45 75 / 0.12), 0 48px 80px -40px rgb(24 45 75 / 0.55);
   --shadow-scr: 0 1px 2px rgb(24 45 75 / 0.05), 0 4px 12px -6px rgb(24 45 75 / 0.16);
+  --shadow-pop: 0 2px 6px rgb(24 45 75 / 0.08), 0 28px 48px -20px rgb(24 45 75 / 0.42);
   --shadow-button: 0 12px 22px -12px rgb(42 102 217 / 0.65);
 
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
@@ -108,6 +121,9 @@
   --space-9: 64px;
   --space-10: 80px;
   --space-11: 96px;
+
+  /* тень плитки логотипа в финале (filter: drop-shadow повторяет скруглённую форму) */
+  --drop-tile: drop-shadow(0 30px 40px rgb(24 45 75 / 0.18));
 
   --dur-micro: 120ms;
   --dur-short: 200ms;
