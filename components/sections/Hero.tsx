@@ -4,6 +4,7 @@ import { hero } from "@/content";
 import { LogoMark } from "../Logo";
 import { MapScreen } from "../MapScreen";
 import { HeroStage } from "../motion/HeroStage";
+import { HeroWaves } from "../Wave";
 
 const d = (ms: number) => ({ "--d": `${ms}ms` }) as CSSProperties;
 
@@ -13,10 +14,11 @@ const KEY = "понимает";
 export function Hero() {
   const words = hero.title.split(" ");
   return (
-    <section id="top" aria-labelledby="hero-title" className="relative overflow-x-clip">
+    <section id="top" aria-labelledby="hero-title" className="relative isolate overflow-x-clip">
+      <HeroWaves />
       <div className="container-page grid items-center gap-10 pt-8 pb-12 sm:pt-12 lg:grid-cols-[1.02fr_0.98fr] lg:gap-6 lg:pt-12 lg:pb-16">
         <div>
-          <p lang="en" className="kk-in inline-flex items-center gap-2 rounded-full bg-teal-wash py-1.5 pr-4 pl-2 font-display text-[0.9375rem] font-extrabold text-teal" style={d(0)}>
+          <p lang="en" className="kk-in inline-flex items-center gap-2 rounded-full bg-surface py-1.5 pr-4 pl-1.5 font-display text-[0.9375rem] font-extrabold text-navy shadow-control" style={d(0)}>
             <LogoMark className="size-6" />
             {hero.slogan}
           </p>
@@ -65,7 +67,7 @@ export function Hero() {
           <ul className="kk-in mt-9 grid gap-3 text-[0.9375rem] leading-snug font-semibold sm:grid-cols-3 sm:gap-6" style={d(940)}>
             {hero.facts.map((f) => (
               <li key={f} className="flex items-start gap-2">
-                <Check className="mt-px size-[1.125rem] shrink-0 text-teal" strokeWidth={2.5} aria-hidden="true" />
+                <Check className="mt-px size-[1.125rem] shrink-0 text-navy" strokeWidth={2.5} aria-hidden="true" />
                 {f}
               </li>
             ))}

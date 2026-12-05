@@ -13,7 +13,7 @@ type Step = (typeof story.steps)[number];
 function Verdict({ step, compact = false }: { step: Step; compact?: boolean }) {
   if (step.alarm === "yes") {
     return (
-      <p className={`kk-alert-pop flex items-start gap-3 rounded-2xl bg-alert-wash text-alert ${compact ? "p-3" : "p-4"}`}>
+      <p className={`on-light kk-alert-pop flex items-start gap-3 rounded-2xl bg-alert-wash text-alert ${compact ? "p-3" : "p-4"}`}>
         <BellRing className="mt-0.5 size-5 shrink-0" strokeWidth={2} aria-hidden="true" />
         <span>
           <span className="block font-display font-extrabold">{story.alarmTitle}</span>
@@ -24,14 +24,14 @@ function Verdict({ step, compact = false }: { step: Step; compact?: boolean }) {
   }
   if (step.alarm === "routine") {
     return (
-      <p className={`kk-screen-swap flex items-start gap-3 rounded-2xl bg-sun-wash text-ink ${compact ? "p-3" : "p-4"}`}>
-        <Bell className="mt-0.5 size-5 shrink-0 text-sun-ink" strokeWidth={2} aria-hidden="true" />
+      <p className={`on-light kk-screen-swap flex items-start gap-3 rounded-2xl bg-sky text-ink ${compact ? "p-3" : "p-4"}`}>
+        <Bell className="mt-0.5 size-5 shrink-0 text-gold-ink" strokeWidth={2} aria-hidden="true" />
         <span className="text-[0.9375rem] leading-snug font-semibold">{story.routineNote}</span>
       </p>
     );
   }
   return (
-    <p className={`kk-screen-swap flex items-center gap-3 rounded-2xl bg-mist text-ink-soft ${compact ? "p-3" : "p-4"}`}>
+    <p className={`on-light kk-screen-swap flex items-center gap-3 rounded-2xl bg-mist text-ink-soft ${compact ? "p-3" : "p-4"}`}>
       <BellOff className="size-5 shrink-0" strokeWidth={2} aria-hidden="true" />
       <span className="font-semibold">{story.calm}</span>
     </p>
@@ -60,9 +60,9 @@ function StoryScreen({ step, index }: { step: Step; index: number }) {
             cx="126"
             cy="92"
             r="14"
-            fill={alarm ? "var(--color-alert)" : "var(--color-teal)"}
+            fill={alarm ? "var(--color-alert)" : "var(--color-gold)"}
           />
-          <circle cx="126" cy="92" r="9" fill={alarm ? "var(--color-alert)" : "var(--color-teal)"} stroke="var(--color-surface)" strokeWidth="3" />
+          <circle cx="126" cy="92" r="9" fill={alarm ? "var(--color-alert)" : "var(--color-gold)"} stroke="var(--color-navy)" strokeWidth="2.5" />
         </svg>
       </div>
 
@@ -70,7 +70,7 @@ function StoryScreen({ step, index }: { step: Step; index: number }) {
       <div key={index} className="mt-4 grid gap-3">
         <p
           className={`kk-screen-swap flex items-center gap-2 rounded-xl px-3 py-2.5 font-semibold ${
-            alarm ? "bg-alert-wash text-alert" : "bg-teal-wash text-teal"
+            alarm ? "bg-alert-wash text-alert" : "bg-sky text-navy"
           }`}
         >
           <Icon name={step.icon} className="size-5 shrink-0" />
@@ -157,7 +157,7 @@ export function AiStory() {
               <div className="flex gap-5" data-reveal>
                 <span
                   className={`kk-step__dot relative grid size-14 shrink-0 place-items-center rounded-full ${
-                    i === cur ? "bg-teal text-sun" : "border-[1.5px] border-line-strong bg-paper text-teal"
+                    i === cur ? "bg-sky text-navy" : "border-[1.5px] border-line-strong bg-paper text-sky"
                   }`}
                 >
                   <Icon name={s.icon} className="size-6" />

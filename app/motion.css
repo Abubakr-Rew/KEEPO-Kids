@@ -139,7 +139,7 @@
 }
 .kk-underline path {
   fill: none;
-  stroke: var(--color-sun);
+  stroke: var(--color-gold);
   stroke-width: 7;
   stroke-linecap: round;
   stroke-dasharray: 1;
@@ -170,7 +170,7 @@
   aspect-ratio: 1;
   top: 2%;
   right: -4%;
-  background: radial-gradient(closest-side, var(--color-teal-wash), transparent);
+  background: radial-gradient(closest-side, var(--color-sky-200), transparent);
 }
 .kk-blob--b {
   --t: 22s;
@@ -178,7 +178,7 @@
   aspect-ratio: 1;
   bottom: 0;
   left: 0;
-  background: radial-gradient(closest-side, var(--color-sun-wash), transparent);
+  background: radial-gradient(closest-side, var(--color-navy-100), transparent);
   animation-direction: alternate-reverse;
 }
 .kk-ring {
@@ -188,7 +188,7 @@
   width: min(100%, 30rem);
   aspect-ratio: 1;
   pointer-events: none;
-  color: var(--color-teal);
+  color: var(--color-navy);
   animation: kk-spin 40s linear infinite;
 }
 @media (min-width: 640px) {
@@ -204,7 +204,7 @@
   fill: currentColor;
 }
 .kk-ring__disc {
-  fill: var(--color-teal-wash);
+  fill: var(--color-sky);
 }
 /* слои телефона: наклон за курсором → парение → въезд */
 .kk-tilt {
@@ -254,18 +254,33 @@
   width: 28px;
   height: 28px;
   border-radius: 50%;
-  background: var(--color-teal-wash);
-  color: var(--color-teal);
+  background: var(--color-sky);
+  color: var(--color-navy);
 }
+/* формат-стикер в форме плитки логотипа: светло-голубая плитка с небесной волной */
 .kk-format {
+  position: relative;
   display: grid;
   place-items: center;
   width: 76px;
   height: 76px;
   padding: var(--space-xs);
-  border-radius: 50%;
-  background: var(--color-surface);
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: 22%;
+  background: var(--color-sky-200);
   box-shadow: var(--shadow-control);
+}
+.kk-format::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: 30%;
+  top: 48%;
+  width: 170%;
+  height: 170%;
+  border-radius: 50%;
+  background: var(--color-sky-300);
 }
 /* внутри экрана */
 .kk-pulse {
@@ -291,8 +306,8 @@
   overflow: hidden;
   margin-block: var(--space-xs) 0;
   padding-block: var(--space-md);
-  background: var(--color-teal);
-  color: var(--color-on-teal);
+  background: var(--color-navy);
+  color: var(--color-on-navy);
   transform: rotate(-2deg);
   width: calc(100% + var(--space-lg) * 2);
   margin-inline: calc(var(--space-lg) * -1);
@@ -321,7 +336,7 @@
   width: 12px;
   height: 12px;
   border-radius: 50%;
-  background: var(--color-sun);
+  background: var(--color-gold);
 }
 
 /* ═════════════ 4. Скролл-история ═════════════ */
@@ -336,7 +351,7 @@
 .kk-story__fill {
   position: absolute;
   inset: 0;
-  background: var(--color-teal);
+  background: var(--color-sky);
   transform-origin: top;
   transform: scaleY(var(--p, 0));
 }
@@ -383,7 +398,7 @@
     background-color 300ms ease;
 }
 .kk-dot.is-current {
-  background: var(--color-teal);
+  background: var(--color-sky);
   transform: scaleX(2.6);
 }
 
@@ -438,8 +453,8 @@ a:hover .kk-logo-mark {
   transition: opacity 300ms ease;
   pointer-events: none;
 }
-.on-teal.kk-spot::before {
-  background: radial-gradient(320px circle at var(--x, 50%) var(--y, 50%), var(--color-spot-on-teal), transparent 70%);
+.on-navy.kk-spot::before {
+  background: radial-gradient(320px circle at var(--x, 50%) var(--y, 50%), var(--color-spot-on-navy), transparent 70%);
 }
 .kk-spot:hover::before {
   opacity: 1;

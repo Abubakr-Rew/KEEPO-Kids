@@ -5,7 +5,7 @@ import { SectionHead, delay } from "../ui";
 
 export function AppFeatures() {
   return (
-    <section id={app.id} aria-labelledby={`${app.id}-title`} className="section bg-sand">
+    <section id={app.id} aria-labelledby={`${app.id}-title`} className="section bg-mist">
       <div className="container-page grid gap-12 lg:grid-cols-12 lg:items-center lg:gap-8">
         <div className="lg:col-span-6">
           <SectionHead id={app.id} title={app.title} lead={app.lead} />
@@ -17,7 +17,7 @@ export function AppFeatures() {
                 data-reveal
                 style={delay(i)}
               >
-                <Icon name={f.icon} className="mt-0.5 size-6 shrink-0 text-teal" />
+                <Icon name={f.icon} className="mt-0.5 size-6 shrink-0 text-navy" />
                 <span>
                   <span className="block font-display text-lg leading-snug font-extrabold">{f.title}</span>
                   <span className="mt-0.5 block text-ink-soft">{f.text}</span>

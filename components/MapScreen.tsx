@@ -61,9 +61,9 @@ export function MapScreen() {
             cx="156"
             cy="166"
             r="58"
-            fill="var(--color-teal)"
-            fillOpacity="0.12"
-            stroke="var(--color-teal)"
+            fill="var(--color-sky-300)"
+            fillOpacity="0.55"
+            stroke="var(--color-navy-500)"
             strokeWidth="1.75"
             strokeDasharray="5 4"
           />
@@ -71,7 +71,7 @@ export function MapScreen() {
           <path
             d="M44 268 L 60 246 L 97 228 L 99 196 L 101 168"
             fill="none"
-            stroke="var(--color-teal)"
+            stroke="var(--color-navy)"
             strokeOpacity="0.4"
             strokeWidth="4"
             strokeLinecap="round"
@@ -80,19 +80,19 @@ export function MapScreen() {
           <path
             d="M101 168 L 128 164 L 150 165"
             fill="none"
-            stroke="var(--color-teal)"
+            stroke="var(--color-navy)"
             strokeWidth="4"
             strokeLinecap="round"
             strokeLinejoin="round"
           />
-          <circle cx="44" cy="268" r="4.5" fill="var(--color-map-road)" stroke="var(--color-teal)" strokeWidth="2" />
+          <circle cx="44" cy="268" r="4.5" fill="var(--color-map-road)" stroke="var(--color-navy)" strokeWidth="2" />
           {/* ребёнок */}
           {/* расходящиеся круги-пульс */}
-          <circle className="kk-pulse" cx="152" cy="165" r="15" fill="var(--color-teal)" />
-          <circle className="kk-pulse kk-pulse--2" cx="152" cy="165" r="15" fill="var(--color-teal)" />
+          <circle className="kk-pulse" cx="152" cy="165" r="15" fill="var(--color-gold)" />
+          <circle className="kk-pulse kk-pulse--2" cx="152" cy="165" r="15" fill="var(--color-gold)" />
           <circle cx="152" cy="165" r="12.5" fill="var(--color-map-road)" />
-          <circle cx="152" cy="165" r="9.5" fill="var(--color-teal)" />
-          <circle cx="152" cy="165" r="3.75" fill="var(--color-sun)" />
+          <circle cx="152" cy="165" r="9.5" fill="var(--color-gold)" stroke="var(--color-navy)" strokeWidth="2" />
+          <circle cx="152" cy="165" r="3.25" fill="var(--color-navy)" />
           {/* подпись геозоны */}
           <g transform="translate(156 108)">
             <g className="kk-pin">
@@ -116,7 +116,7 @@ export function MapScreen() {
           <LogoMark className="size-5" />
           KEEPO Kids
         </span>
-        <span className="absolute right-3 bottom-9 grid size-9 place-items-center rounded-full bg-surface text-teal shadow-control">
+        <span className="absolute right-3 bottom-9 grid size-9 place-items-center rounded-full bg-surface text-navy shadow-control">
           <LocateFixed className="size-[1.125rem]" strokeWidth={1.75} />
         </span>
       </div>
@@ -125,7 +125,7 @@ export function MapScreen() {
       <div className="relative -mt-6 rounded-t-[1.5rem] bg-surface px-4 pt-3 pb-3 shadow-sheet">
         <div className="mx-auto mb-3 h-1 w-9 rounded-full bg-line" />
         <div className="flex items-center gap-3">
-          <span className="grid size-10 shrink-0 place-items-center rounded-full bg-sun-wash font-display text-base font-extrabold text-sun-ink">
+          <span className="grid size-10 shrink-0 place-items-center rounded-full bg-sky font-display text-base font-extrabold text-navy">
             {m.childName.charAt(0)}
           </span>
           <span className="min-w-0">
@@ -134,7 +134,7 @@ export function MapScreen() {
           </span>
         </div>
 
-        <p style={{ "--i": 0 } as React.CSSProperties} className="kk-row mt-3 flex items-center gap-2 rounded-xl bg-teal-wash px-3 py-2.5 text-[0.9375rem] font-semibold text-teal">
+        <p style={{ "--i": 0 } as React.CSSProperties} className="kk-row mt-3 flex items-center gap-2 rounded-xl bg-sky px-3 py-2.5 text-[0.9375rem] font-semibold text-navy">
           <PersonWalking className="size-[1.125rem] shrink-0" strokeWidth={1.75} />
           {m.statusLine}
         </p>
@@ -145,7 +145,7 @@ export function MapScreen() {
               <Radar className="size-4" strokeWidth={1.75} />
               {m.zoneLabel}
             </dt>
-            <dd className="font-semibold text-teal">{m.zoneStatus}</dd>
+            <dd className="font-semibold text-navy">{m.zoneStatus}</dd>
           </div>
           <div style={{ "--i": 2 } as React.CSSProperties} className="kk-row flex items-center justify-between gap-3 border-b border-line py-2.5">
             <dt className="flex items-center gap-2 text-ink-soft">
@@ -154,7 +154,7 @@ export function MapScreen() {
             </dt>
             <dd className="flex items-center gap-2 font-semibold">
               <span className="block h-1.5 w-12 overflow-hidden rounded-full bg-line">
-                <span className="block h-full rounded-full bg-teal" style={{ width: `${m.batteryValue}%` }} />
+                <span className="block h-full rounded-full bg-navy" style={{ width: `${m.batteryValue}%` }} />
               </span>
               <span className="num">{m.batteryValue}%</span>
             </dd>
@@ -174,7 +174,7 @@ export function MapScreen() {
         {[MapIcon, Radar, Bell].map((Icon, i) => (
           <span
             key={m.tabs[i]}
-            className={`flex flex-col items-center gap-1 ${i === 0 ? "text-teal" : "text-ink-soft"}`}
+            className={`flex flex-col items-center gap-1 ${i === 0 ? "text-navy" : "text-ink-soft"}`}
           >
             <Icon className="size-5" strokeWidth={1.75} />
             {m.tabs[i]}

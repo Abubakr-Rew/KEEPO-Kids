@@ -34,7 +34,7 @@ export function Team() {
               {/* плейсхолдер вместо фото */}
               <span
                 className={`grid size-12 shrink-0 place-items-center rounded-full font-display text-base font-extrabold ${
-                  i === 0 ? "bg-teal text-on-teal" : "bg-teal-wash text-teal"
+                  i === 0 ? "bg-navy text-on-navy" : "bg-sky text-navy"
                 }`}
                 aria-hidden="true"
               >

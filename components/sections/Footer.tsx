@@ -5,11 +5,11 @@ import { Logo } from "../Logo";
 export function Footer() {
   const year = new Date().getFullYear();
   return (
-    <footer className="border-t border-line">
+    <footer className="on-navy bg-navy-deeper text-ink">
       <div className="container-page grid gap-10 py-12 lg:grid-cols-[1fr_auto] lg:items-start lg:py-16">
         <div>
-          <Logo />
-          <p lang="en" className="mt-4 font-display font-extrabold text-teal">
+          <Logo tone="light" />
+          <p lang="en" className="mt-4 font-display font-extrabold text-sky">
             {footer.tagline}
           </p>
           <p className="mt-1 text-ink-soft">{footer.note}</p>
@@ -37,7 +37,7 @@ export function Footer() {
         </p>
         <a
           href="#top"
-          className="-ml-2 inline-flex min-h-11 items-center gap-1.5 rounded-full px-2 font-semibold text-ink transition-colors hover:text-teal"
+          className="-ml-2 inline-flex min-h-11 items-center gap-1.5 rounded-full px-2 font-semibold text-ink transition-colors hover:text-sky"
         >
           <ArrowUp className="size-4" strokeWidth={1.75} aria-hidden="true" />
           {footer.toTop}

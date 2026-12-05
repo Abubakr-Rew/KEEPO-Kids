@@ -29,7 +29,7 @@ export function Header() {
   }, [open]);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-paper">
+    <header className="sticky top-0 z-40 border-b border-line bg-surface">
       <div className="container-page flex h-16 items-center justify-between gap-4 lg:h-[4.5rem]">
         <a
           href="#top"
@@ -45,7 +45,7 @@ export function Header() {
               <li key={l.href}>
                 <a
                   href={l.href}
-                  className="inline-flex min-h-11 items-center rounded-full px-3.5 text-[0.9375rem] font-semibold text-ink-soft transition-colors duration-150 hover:bg-sand hover:text-ink"
+                  className="inline-flex min-h-11 items-center rounded-full px-3.5 text-[0.9375rem] font-semibold text-ink-soft transition-colors duration-150 hover:bg-mist hover:text-ink"
                 >
                   {l.label}
                 </a>
@@ -61,7 +61,7 @@ export function Header() {
           <button
             ref={toggleRef}
             type="button"
-            className="inline-flex size-11 cursor-pointer items-center justify-center rounded-full text-ink transition-colors hover:bg-sand lg:hidden"
+            className="inline-flex size-11 cursor-pointer items-center justify-center rounded-full text-ink transition-colors hover:bg-mist lg:hidden"
             aria-expanded={open}
             aria-controls="mobile-menu"
             aria-label={open ? nav.menuClose : nav.menuOpen}
@@ -76,7 +76,7 @@ export function Header() {
         id="mobile-menu"
         aria-label="Меню"
         hidden={!open}
-        className="border-t border-line bg-paper lg:hidden"
+        className="border-t border-line bg-surface lg:hidden"
       >
         <ul className="container-page flex flex-col py-3">
           {nav.links.map((l) => (

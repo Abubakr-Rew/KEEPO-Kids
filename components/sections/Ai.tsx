@@ -3,10 +3,13 @@ import { ai } from "@/content";
 import { Icon } from "../Icon";
 import { delay } from "../ui";
 import { AiStory } from "../motion/AiStory";
+import { WaveDivider } from "../Wave";
 
 export function Ai() {
   return (
-    <section id={ai.id} aria-labelledby={`${ai.id}-title`} className="section">
+    <section id={ai.id} aria-labelledby={`${ai.id}-title`} className="on-navy section relative bg-navy text-ink">
+      <WaveDivider side="top" className="text-navy" />
+      <WaveDivider side="bottom" className="text-navy" />
       <div className="container-page">
         {/* шапка секции: заголовок слева, вводная справа */}
         <div className="grid gap-5 lg:grid-cols-12 lg:items-end lg:gap-8" data-reveal>
@@ -32,8 +35,8 @@ export function Ai() {
               <span
                 className={`relative grid size-14 shrink-0 place-items-center rounded-full ${
                   i === 1
-                    ? "bg-teal text-sun"
-                    : "border-[1.5px] border-line-strong bg-paper text-teal"
+                    ? "bg-gold-bright text-navy"
+                    : "border-[1.5px] border-line-strong bg-paper text-sky"
                 }`}
               >
                 <Icon name={step.icon} className="size-6" />
@@ -78,7 +81,7 @@ export function Ai() {
                 <Icon name="walking" className="size-5" />
                 {ai.battery.moving.label}
               </dt>
-              <dd className="mt-3 flex items-center gap-2 font-display text-lg font-extrabold text-teal">
+              <dd className="mt-3 flex items-center gap-2 font-display text-lg font-extrabold text-sky">
                 <Satellite className="size-5" strokeWidth={1.75} aria-hidden="true" />
                 {ai.battery.moving.gps}
               </dd>

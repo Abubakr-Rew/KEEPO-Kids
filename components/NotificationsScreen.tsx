@@ -4,8 +4,8 @@ import { LogoMark } from "./Logo";
 
 const tones = {
   alert: { icon: "text-alert", title: "text-alert", Icon: Siren },
-  warn: { icon: "text-sun-ink", title: "text-sun-ink", Icon: BellRing },
-  info: { icon: "text-teal", title: "text-teal", Icon: Radar },
+  warn: { icon: "text-gold-ink", title: "text-gold-ink", Icon: BellRing },
+  info: { icon: "text-navy", title: "text-navy", Icon: Radar },
 } as const;
 
 /** Лента уведомлений родительского приложения: одна поверхность, строки через линию. */

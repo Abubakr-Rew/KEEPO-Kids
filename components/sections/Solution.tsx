@@ -5,14 +5,14 @@ import { SectionHead } from "../ui";
 export function Solution() {
   const c = solution.compare;
   return (
-    <section id={solution.id} aria-labelledby={`${solution.id}-title`} className="section bg-teal-wash">
+    <section id={solution.id} aria-labelledby={`${solution.id}-title`} className="section bg-sky">
       <div className="container-page">
         <SectionHead id={solution.id} title={solution.title} lead={solution.lead} />
 
         <figure className="mt-14 lg:mt-20" data-reveal>
           <blockquote className="font-display text-[clamp(1.75rem,1.1rem+2.8vw,3.25rem)] leading-[1.12] font-extrabold tracking-[-0.02em]">
             <p className="text-ink-soft">{solution.quote.before}</p>
-            <p className="text-teal">{solution.quote.after}</p>
+            <p className="text-navy">{solution.quote.after}</p>
           </blockquote>
         </figure>
 
@@ -27,7 +27,7 @@ export function Solution() {
                     key={col}
                     scope="col"
                     className={`px-4 py-4 font-display text-base font-extrabold sm:px-6 sm:text-lg ${
-                      i === 1 ? "text-teal" : "text-ink-soft"
+                      i === 1 ? "text-navy" : "text-ink-soft"
                     }`}
                   >
                     {col}
@@ -55,7 +55,7 @@ export function Solution() {
                   </td>
                   <td className="px-4 pt-2 pb-4 align-top font-semibold sm:px-6 sm:py-5">
                     <span className="flex gap-2">
-                      <Check className="mt-[0.2em] size-4 shrink-0 text-teal" strokeWidth={2.75} aria-hidden="true" />
+                      <Check className="mt-[0.2em] size-4 shrink-0 text-navy" strokeWidth={2.75} aria-hidden="true" />
                       {r.keepo}
                     </span>
                   </td>

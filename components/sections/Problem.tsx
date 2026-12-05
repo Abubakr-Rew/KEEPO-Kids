@@ -8,7 +8,7 @@ export function Problem() {
         <SectionHead id={problem.id} title={problem.title} lead={problem.lead} />
 
         <div
-          className="mt-12 grid gap-6 rounded-[var(--radius-xl)] bg-sand p-7 sm:p-10 lg:mt-16 lg:grid-cols-[0.8fr_1.2fr] lg:gap-12 lg:p-14"
+          className="mt-12 grid gap-6 rounded-[var(--radius-xl)] bg-mist p-7 sm:p-10 lg:mt-16 lg:grid-cols-[0.8fr_1.2fr] lg:gap-12 lg:p-14"
           data-reveal
         >
           <h3 className="text-[clamp(1.5rem,1.1rem+1.6vw,2.25rem)] leading-[1.15] font-extrabold">

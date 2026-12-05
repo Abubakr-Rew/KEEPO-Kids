@@ -1,47 +1,80 @@
 /*
  * KEEPO Kids — токены дизайн-системы.
  * Все цвета, шрифты, размеры, радиусы, тени и кривые живут только здесь.
+ * Палитра снята с логотипа (public/logo-source.jpg).
  * Пары текст/фон проверены: обычный текст не ниже 4.5:1, крупный и иконки не ниже 3:1.
+ * Белый текст только на navy-600 и темнее или на sky-700 и темнее; золотистый не для текста на светлом.
  */
 @theme static {
-  /* бумага и поверхности: прохладная минеральная бумага вместо кремовой,
-     тепло дают солнечный акцент и песочная поверхность для «заботливых» блоков */
-  --color-paper: oklch(97.6% 0.005 165);
-  --color-mist: oklch(94.6% 0.013 170);
-  --color-sand: #f1ece2;
-  --color-surface: oklch(99.6% 0.002 180);
-  --color-line: oklch(89.5% 0.012 170);
-  --color-line-strong: oklch(82% 0.016 170);
+  /* ── Цвета логотипа (сняты с public/logo-source.jpg) ──
+     K: #1B3A57 · светло-голубой: #CEE9FC · небесный: #B6DAF4 · кремовый: #FAEEDA · золотистый: #AE9458 */
+
+  /* тёмно-синий: шкала вокруг цвета буквы K (800) */
+  --color-navy-50: #f1f8ff;
+  --color-navy-100: #e2eefb;
+  --color-navy-200: #c5dcf3;
+  --color-navy-300: #9bbfe3;
+  --color-navy-400: #6597c7;
+  --color-navy-500: #3f76a9;
+  --color-navy-600: #2a5e8d;
+  --color-navy-700: #224c72;
+  --color-navy-800: #1b3a57;
+  --color-navy-900: #0d243a;
+  --color-navy: #1b3a57;
+  --color-navy-deep: #0d243a;
+  --color-navy-deeper: #08192a;
+  --color-navy-line: #385572;
+
+  /* голубой: 200 и 300 взяты из волны логотипа */
+  --color-sky-50: #f3faff;
+  --color-sky-100: #e4f3fe;
+  --color-sky-200: #cee9fc;
+  --color-sky-300: #b6daf4;
+  --color-sky-400: #8ec2e6;
+  --color-sky-500: #64a6d3;
+  --color-sky-600: #3c88b8;
+  --color-sky-700: #1e6a96;
+  --color-sky-800: #105073;
+  --color-sky-900: #073955;
+  --color-sky: #cee9fc;
+
+  /* тёплые акценты: кремовый только в «Миссии», золотистый только мелкими деталями */
+  --color-cream: #faeeda;
+  --color-gold: #ae9458;
+  --color-gold-bright: #d4b36a;
+  --color-gold-ink: #7d5d23;
+
+  /* сигнальный цвет тревоги и SOS в макете приложения */
+  --color-alert: #c52c2a;
+  --color-alert-wash: #ffe9e5;
+
+  /* бумага и поверхности: белый и очень светлый голубой */
+  --color-paper: #f3faff;
+  --color-surface: #fdfeff;
+  --color-mist: #e4f3fe;
+  --color-haze: #d7e5f1;
+  --color-haze-strong: #b8cee0;
+  --color-line: #d7e5f1;
+  --color-line-strong: #b8cee0;
 
   /* текст */
-  --color-ink: #10292f;
-  --color-ink-soft: #46595e;
-  --color-ink-on-dark: #b9c9cb;
-  --color-on-teal: oklch(99% 0.006 180);
+  --color-ink: #1b3a57;
+  --color-slate: #475d73;
+  --color-ink-soft: #475d73;
+  --color-ink-on-dark: #c5dcf3;
+  --color-on-navy: #fbfdff;
 
-  /* бренд */
-  --color-teal: #0b6a68;
-  --color-teal-deep: #08504f;
-  --color-teal-deeper: #063f3e;
-  --color-teal-wash: #e3f0ee;
-  --color-sun: #f4b740;
-  --color-sun-wash: #fcf1d8;
-  --color-sun-ink: #8a5a00;
-  --color-alert: #a63c1a;
-  --color-alert-wash: #fbe7de;
-  --color-night-line: #24434a;
-
-  /* карта в макете приложения */
-  --color-map-land: oklch(95.6% 0.009 120);
-  --color-map-block: oklch(92.6% 0.011 110);
-  --color-map-building: oklch(88.4% 0.013 95);
-  --color-map-school: oklch(85% 0.03 75);
-  --color-map-park: oklch(90.5% 0.05 145);
-  --color-map-water: oklch(87% 0.045 220);
-  --color-map-road: oklch(99.4% 0.003 100);
-  --color-map-road-edge: oklch(86.5% 0.012 100);
-  --color-map-avenue: oklch(94.5% 0.06 90);
-  --color-map-avenue-edge: oklch(84% 0.07 85);
+  /* карта в макете приложения: холодная, геозона голубая */
+  --color-map-land: #f1f6f9;
+  --color-map-block: #e2ebf1;
+  --color-map-building: #d2dee9;
+  --color-map-school: #b6daf4;
+  --color-map-park: #d0eee3;
+  --color-map-water: #b6daf4;
+  --color-map-road: #fdfeff;
+  --color-map-road-edge: #ced7e0;
+  --color-map-avenue: #fdfeff;
+  --color-map-avenue-edge: #b8cee0;
 
   /* шрифты */
   /* Nunito 800 для заголовков, Source Sans 3 (400/600) для текста: три жирности на всю страницу */
@@ -64,10 +97,10 @@
   --radius-pill: 999px;
 
   /* тени: всегда со смещением и мягким размытием */
-  --shadow-soft: 0 1px 2px rgb(16 41 47 / 0.06), 0 8px 24px -12px rgb(16 41 47 / 0.18);
-  --shadow-device: 0 2px 4px rgb(16 41 47 / 0.08), 0 30px 60px -30px rgb(16 41 47 / 0.45);
-  --shadow-sheet: 0 -8px 24px -16px rgb(16 41 47 / 0.35);
-  --shadow-control: 0 1px 2px rgb(16 41 47 / 0.12), 0 4px 10px -4px rgb(16 41 47 / 0.25);
+  --shadow-soft: 0 1px 2px rgb(27 58 87 / 0.06), 0 8px 24px -12px rgb(27 58 87 / 0.2);
+  --shadow-device: 0 2px 4px rgb(27 58 87 / 0.08), 0 30px 60px -30px rgb(13 36 58 / 0.5);
+  --shadow-sheet: 0 -8px 24px -16px rgb(27 58 87 / 0.35);
+  --shadow-control: 0 1px 2px rgb(27 58 87 / 0.12), 0 4px 10px -4px rgb(27 58 87 / 0.25);
 
   --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-rise: cubic-bezier(0.2, 0.8, 0.2, 1);
@@ -93,9 +126,9 @@
 
   /* движение: блик на кнопке, подсветка карточек под курсором */
   --color-shine: oklch(100% 0 0 / 0.32);
-  --color-spot: oklch(46.5% 0.08 190 / 0.11);
-  --color-spot-on-teal: oklch(100% 0 0 / 0.1);
-  --shadow-lift: 0 10px 24px -10px oklch(30% 0.06 195 / 0.55);
+  --color-spot: rgb(60 136 184 / 0.13);
+  --color-spot-on-navy: rgb(206 233 252 / 0.12);
+  --shadow-lift: 0 10px 24px -10px rgb(13 36 58 / 0.55);
 
   --container: 72rem;
   --gutter: 20px;

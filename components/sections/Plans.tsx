@@ -7,7 +7,7 @@ export function Plans() {
     <section id={plans.id} aria-labelledby={`${plans.id}-title`} className="section">
       <div className="container-page">
         <SectionHead id={plans.id} title={plans.title}>
-          <p className="mt-5 flex items-start gap-3 rounded-[var(--radius-md)] bg-sun-wash px-4 py-3 font-semibold text-sun-ink">
+          <p className="mt-5 flex items-start gap-3 rounded-[var(--radius-md)] bg-sky px-4 py-3 font-semibold text-gold-ink">
             <Info className="mt-0.5 size-5 shrink-0" strokeWidth={1.75} aria-hidden="true" />
             {plans.note}
           </p>
@@ -20,7 +20,7 @@ export function Plans() {
               <li
                 key={p.title}
                 className={`kk-spot flex flex-col rounded-[var(--radius-lg)] bg-surface p-6 sm:p-7 ${
-                  featured ? "ring-2 ring-teal" : "ring-1 ring-line"
+                  featured ? "ring-2 ring-navy" : "ring-1 ring-line"
                 }`}
                 data-reveal
                 style={delay(i)}
@@ -32,14 +32,14 @@ export function Plans() {
                   </span>
                 </div>
                 {featured && (
-                  <p className="mt-2 font-display text-[1.75rem] leading-tight font-extrabold text-teal">{p.price}</p>
+                  <p className="mt-2 font-display text-[1.75rem] leading-tight font-extrabold text-navy">{p.price}</p>
                 )}
                 <p className="mt-3 text-ink-soft">{p.text}</p>
                 {p.list.length > 0 && (
                   <ul className="mt-4 flex flex-col gap-2">
                     {p.list.map((item) => (
                       <li key={item} className="flex items-start gap-2.5 font-semibold">
-                        <span className="mt-[0.6em] size-1.5 shrink-0 rounded-full bg-teal" aria-hidden="true" />
+                        <span className="mt-[0.6em] size-1.5 shrink-0 rounded-full bg-navy" aria-hidden="true" />
                         {item}
                       </li>
                     ))}

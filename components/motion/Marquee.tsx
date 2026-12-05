@@ -2,6 +2,7 @@
 
 import { useRef } from "react";
 import { marquee } from "@/content";
+import { WaveDivider } from "../Wave";
 
 /**
  * Наклонная лента под первым экраном. Две одинаковые копии списка,
@@ -29,7 +30,8 @@ export function Marquee() {
   );
 
   return (
-    <div className="overflow-x-clip pt-2 pb-10 sm:pb-14" aria-hidden="true">
+    <div className="relative overflow-x-clip pt-2 pb-10 sm:pb-14" aria-hidden="true">
+      <WaveDivider side="top" className="text-paper" />
       <div className="kk-marquee" onPointerEnter={() => rate(0.3)} onPointerLeave={() => rate(1)}>
         <div ref={track} className="kk-marquee__track">
           {list(0)}

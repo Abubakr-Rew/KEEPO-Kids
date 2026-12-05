@@ -8,9 +8,9 @@ type Kind = "clip" | "bracelet" | "pendant";
 function Pebble({ x, y }: { x: number; y: number }) {
   return (
     <g transform={`translate(${x} ${y})`}>
-      <rect x="-26" y="-22" width="52" height="44" rx="20" fill="var(--color-teal)" stroke="var(--color-teal-deep)" strokeWidth="2" />
+      <rect x="-26" y="-22" width="52" height="44" rx="20" fill="var(--color-navy)" stroke="var(--color-navy-deep)" strokeWidth="2" />
       <circle cx="0" cy="0" r="9" fill="none" stroke="var(--color-paper)" strokeWidth="1.5" strokeDasharray="2.4 2" />
-      <circle cx="0" cy="0" r="4" fill="var(--color-sun)" />
+      <circle cx="0" cy="0" r="4" fill="var(--color-gold)" />
     </g>
   );
 }

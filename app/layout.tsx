@@ -21,6 +21,8 @@ const SLOTS_SCRIPT = `window.hallmarkSlots = (m) => { for (const [k, v] of Objec
 document.querySelectorAll('[data-slot] img').forEach((i) => { if (i.complete && !i.naturalWidth) i.remove(); else i.addEventListener('error', () => i.remove(), { once: true }); });`;
 
 export const metadata: Metadata = {
+  // Адрес сайта для абсолютных ссылок Open Graph: задайте NEXT_PUBLIC_SITE_URL при сборке.
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"),
   title: site.title,
   description: site.description,
   openGraph: {
@@ -33,7 +35,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#f4f8f6",
+  themeColor: "#f3faff",
   width: "device-width",
   initialScale: 1,
 };

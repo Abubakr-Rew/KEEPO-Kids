@@ -20,7 +20,7 @@ body {
   font-family: var(--font-sans);
   font-size: 1.0625rem;
   line-height: 1.6;
-  caret-color: var(--color-teal);
+  caret-color: var(--color-navy);
   -webkit-font-smoothing: antialiased;
 }
 
@@ -36,7 +36,7 @@ h1, h2, h3 {
 p { text-wrap: pretty; }
 
 ::selection {
-  background: var(--color-sun);
+  background: var(--color-sky-300);
   color: var(--color-ink);
 }
 
@@ -47,14 +47,14 @@ a {
 
 /* Фокус появляется мгновенно и виден на любом фоне */
 :focus-visible {
-  outline: 3px solid var(--color-teal);
+  outline: 3px solid var(--color-navy);
   outline-offset: 3px;
   border-radius: var(--radius-sm);
 }
 
 .on-dark :focus-visible,
-.on-teal :focus-visible {
-  outline-color: var(--color-sun);
+.on-navy :focus-visible {
+  outline-color: var(--color-sky);
 }
 
 .num { font-variant-numeric: tabular-nums; }
