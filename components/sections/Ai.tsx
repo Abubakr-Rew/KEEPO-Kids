@@ -1,16 +1,24 @@
 import { BatteryMedium, MapPin, Siren, Sparkles } from "lucide-react";
 import { ai } from "@/content";
+import { Accent } from "../Accent";
 import { AiScene } from "../scenes/AiScene";
 
 export function Ai() {
   return (
-    <section id={ai.id} aria-labelledby={`${ai.id}-title`} className="on-navy section bg-navy text-on-navy">
+    <section id={ai.id} aria-labelledby={`${ai.id}-title`} className="on-navy section bg-navy pt-16 text-on-navy lg:pt-28">
       <div className="container-page">
-        <div className="max-w-3xl" data-reveal>
-          <h2 id={`${ai.id}-title`} className="h2">
-            {ai.title}
-          </h2>
-          <p className="lead mt-5">{ai.lead}</p>
+        <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end lg:gap-16" data-reveal>
+          <div className="max-w-2xl">
+            <h2 id={`${ai.id}-title`} className="h2">
+              <Accent text={ai.title} word={ai.accent} />
+            </h2>
+            <p className="lead mt-5">{ai.lead}</p>
+          </div>
+          {/* большой момент: число состояний из фактов */}
+          <p className="flex items-end gap-4">
+            <span className="giant text-signal">{ai.big.value}</span>
+            <span className="max-w-[11rem] pb-2 text-lg leading-snug font-semibold text-on-navy">{ai.big.label}</span>
+          </p>
         </div>
 
         <AiScene />

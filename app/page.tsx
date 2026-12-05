@@ -2,7 +2,7 @@ import { nav } from "@/content";
 import { Header } from "@/components/Header";
 import { RevealObserver } from "@/components/RevealObserver";
 import { Hero } from "@/components/sections/Hero";
-import { Day } from "@/components/sections/Day";
+import { Autism, Day } from "@/components/sections/Day";
 import { Ai } from "@/components/sections/Ai";
 import { Zones } from "@/components/sections/Zones";
 import { Offline } from "@/components/sections/Offline";
@@ -24,6 +24,7 @@ export default function Home() {
       <main id="main" tabIndex={-1} className="outline-none">
         <Hero />
         <Day />
+        <Autism />
         <Ai />
         <Zones />
         <Offline />

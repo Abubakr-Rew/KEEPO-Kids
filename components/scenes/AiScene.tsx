@@ -1,11 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import { Cpu } from "lucide-react";
-import { ai } from "@/content";
+import { Bell, BellRing, Cpu, School } from "lucide-react";
+import { ai, sample as demo } from "@/content";
 import { Icon } from "../Icon";
-import { Phone } from "../app/kit";
-import { NotificationsScreen } from "../app/screens";
 
 type StateKey = (typeof ai.states)[number]["key"];
 
@@ -126,12 +124,29 @@ export function AiScene() {
         </figure>
       </div>
 
-      <div className="flex flex-col items-center gap-3">
+      {/* уведомление родителю: крупная карточка вместо экрана телефона */}
+      <div className="flex min-w-0 flex-col gap-3 lg:w-[25rem]">
         <p className="text-sm font-semibold text-on-navy-soft">{ai.pipeline[2]}</p>
-        <div className="w-[16rem] sm:w-[17rem]">
-          <Phone label={`${ai.phoneLabel} ${state.title}. ${state.text}`}>
-            <NotificationsScreen top={{ key: state.key, tone: state.tone, title: state.title, text: state.text }} />
-          </Phone>
+        <div className="relative pt-6" role="img" aria-label={`${ai.phoneLabel} ${state.title}. ${state.text}`}>
+          {/* прошлые уведомления уходят назад */}
+          <div className="absolute inset-x-6 top-0 h-16 rounded-[var(--radius-card)] bg-navy-line" aria-hidden="true" />
+          <div className="pop-card absolute inset-x-3 top-3 text-navy opacity-90" aria-hidden="true">
+            <span className="icon-tile bg-mint text-green">
+              <School className="size-5" strokeWidth={2} />
+            </span>
+            <span className="min-w-0 flex-1 truncate font-semibold">{demo.child} пришла в школу</span>
+            <span className="num text-ink-soft">8:05</span>
+          </div>
+          <div key={state.key} className="pop-card note-pop relative items-start p-5 text-navy" aria-hidden="true">
+            <span className={`icon-tile ${state.tone === "alert" ? "bg-red-wash text-red" : state.tone === "ok" ? "bg-mint text-green" : ""}`}>
+              {state.tone === "alert" ? <BellRing className="size-5" strokeWidth={2} /> : <Bell className="size-5" strokeWidth={2} />}
+            </span>
+            <span className="min-w-0 flex-1">
+              <span className={`block text-[1.125rem] font-semibold leading-snug ${state.tone === "alert" ? "text-red" : ""}`}>{state.title}</span>
+              <span className="mt-1 block text-ink-soft">{state.text}</span>
+            </span>
+            <span className="text-[0.9375rem] text-ink-soft">сейчас</span>
+          </div>
         </div>
       </div>
     </div>

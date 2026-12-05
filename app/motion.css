@@ -15,7 +15,7 @@
   }
 }
 
-.hero-in {
+.enter-rise {
   animation: rise-in 800ms var(--ease-out) both;
   animation-delay: var(--d, 0ms);
 }
@@ -81,6 +81,24 @@ html.js [data-reveal]:not(.is-in) {
   z-index: 2;
   width: 16.5rem;
   --phone-w: 16.5rem;
+}
+
+/* уведомление «Айдана пришла в школу» выезжает за край экрана */
+.hero-pop {
+  position: absolute;
+  z-index: 3;
+  top: 13%;
+  right: 64%;
+  width: 20.5rem;
+  transition:
+    opacity var(--dur-mid) var(--ease-out),
+    transform var(--dur-long) var(--ease-out);
+}
+
+/* без JS карточка просто видна; со скриптом выезжает, когда Айдана приходит в школу */
+html.js .hero-pop:not(.is-on) {
+  opacity: 0;
+  transform: translateY(14px) scale(0.96);
 }
 
 .orbit-layer {
@@ -290,11 +308,19 @@ html.js [data-reveal]:not(.is-in) {
 /* мобильная версия: одно кольцо и 3–4 объекта, без наклона и параллакса */
 @media (max-width: 639px) {
   .stage {
-    padding-block: var(--space-7);
+    padding-block: var(--space-5);
   }
   .stage__phone {
-    width: 12rem;
-    --phone-w: 12rem;
+    width: 10.75rem;
+    --phone-w: 10.75rem;
+  }
+  .hero-pop {
+    top: auto;
+    right: auto;
+    bottom: -1.5rem;
+    left: 50%;
+    translate: -50% 0;
+    width: 18.5rem;
   }
   .orbit-layer--inner,
   .orbit-layer--outer,

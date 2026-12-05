@@ -3,7 +3,7 @@ import { ZonesScene } from "../scenes/ZonesScene";
 
 export function Zones() {
   return (
-    <section id={zones.id} aria-labelledby={`${zones.id}-title`} className="section overflow-x-clip bg-white">
+    <section id={zones.id} aria-labelledby={`${zones.id}-title`} className="section overflow-x-clip">
       <div className="container-page">
         <ZonesScene />
       </div>

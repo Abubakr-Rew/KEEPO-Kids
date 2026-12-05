@@ -5,7 +5,7 @@ import { BatteryMedium, House, Pause, Play, Radar, School } from "lucide-react";
 import { hero, sample } from "@/content";
 import { FormatArt, type FormatKind } from "../FormatArt";
 import { AvatarArt, Phone } from "../app/kit";
-import { LiveMapScreen } from "../app/screens";
+import { HeroMapScreen } from "../app/screens";
 
 /** Период, за который аватар обходит среднее кольцо и проходит «Школу». */
 const RUN = 12;
@@ -267,15 +267,26 @@ export function HeroOrbit() {
         <div className="phone-float">
           <div className="phone-tilt">
             <Phone label={hero.phoneLabel}>
-              <LiveMapScreen status={status} toast={toast} />
+              <HeroMapScreen status={status} />
             </Phone>
           </div>
+        </div>
+        {/* главная карточка выпрыгивает из экрана: крупно и с тенью */}
+        <div className={`pop-card hero-pop ${toast ? "is-on" : ""}`} aria-hidden="true">
+          <span className="icon-tile bg-mint text-green">
+            <School className="size-5" strokeWidth={2} />
+          </span>
+          <span className="min-w-0 flex-1">
+            <span className="block font-semibold">{hero.status.notifTitle}</span>
+            <span className="block text-[0.9375rem] text-ink-soft">Геозона «{sample.school}»</span>
+          </span>
+          <span className="num self-start text-[0.9375rem] font-semibold text-ink-soft">{hero.status.notifTime}</span>
         </div>
       </div>
 
       <button
         type="button"
-        className="stage__pause absolute right-0 bottom-2 z-10 grid size-11 cursor-pointer place-items-center rounded-full bg-white text-navy shadow-[var(--shadow-float)] transition-colors hover:text-blue-600 sm:right-4"
+        className="stage__pause absolute top-2 right-0 z-10 sm:top-auto sm:bottom-2 grid size-11 cursor-pointer place-items-center rounded-full bg-white text-navy shadow-[var(--shadow-float)] transition-colors hover:text-blue-600 sm:right-4"
         aria-label={paused ? hero.play : hero.pause}
         aria-pressed={paused}
         onClick={() => setPaused((p) => !p)}

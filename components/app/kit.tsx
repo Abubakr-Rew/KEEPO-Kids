@@ -168,9 +168,6 @@ export const PLACES = {
   home: { x: 70, y: 334, zone: { x: 70, y: 352 } },
 } as const;
 
-/** Пунктир маршрута «Дом → Школа» (в координатах карты 390×440). */
-export const ROUTE = "M80 352V276H136V196H196";
-
 /** Белая плашка места с иконкой, как на карте kit. */
 export function PlacePin({ x, y, kind, label }: { x: number; y: number; kind: "home" | "school"; label: string }) {
   const Icon = kind === "home" ? House : School;
@@ -220,14 +217,11 @@ export function MapArt({
   children,
   fill = false,
   note = true,
-  noteTop = false,
 }: {
   view?: [number, number, number, number];
   children?: ReactNode;
   fill?: boolean;
   note?: boolean;
-  /** подпись под переключателем карты, когда низ закрыт шторкой */
-  noteTop?: boolean;
 }) {
   const [vx, vy, , vh] = view;
   return (
@@ -264,7 +258,7 @@ export function MapArt({
       </text>
       {children}
       {note && (
-        <text x={noteTop ? vx + 195 : vx + 14} y={noteTop ? vy + 58 : vy + vh - 10} textAnchor={noteTop ? "middle" : "start"} fontSize="8.5" fill="var(--color-map-label)">
+        <text x={vx + 14} y={vy + vh - 10} fontSize="8.5" fill="var(--color-map-label)">
           {sample.mapNote}
         </text>
       )}

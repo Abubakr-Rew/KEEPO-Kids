@@ -1,6 +1,7 @@
 import type { CSSProperties } from "react";
 import { Check } from "lucide-react";
 import { plans } from "@/content";
+import { Accent } from "../Accent";
 import { Icon } from "../Icon";
 
 export function Plans() {
@@ -9,9 +10,9 @@ export function Plans() {
       <div className="container-page">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between" data-reveal>
           <h2 id={`${plans.id}-title`} className="h2">
-            {plans.title}
+            <Accent text={plans.title} word={plans.accent} />
           </h2>
-          <p className="max-w-sm text-muted">{plans.note}</p>
+          <p className="max-w-sm text-ink-soft">{plans.note}</p>
         </div>
 
         <ul className="mt-10 grid gap-4 md:grid-cols-[minmax(0,1fr)_minmax(0,1.35fr)_minmax(0,1fr)] md:items-start">
@@ -28,7 +29,7 @@ export function Plans() {
                 {p.title}
               </h3>
               {"price" in p && <p className="mt-1 text-2xl font-bold tracking-[-0.02em] text-blue-600">{p.price}</p>}
-              <p className="mt-2 text-muted">{p.text}</p>
+              <p className="mt-2 text-ink-soft">{p.text}</p>
               {p.list.length > 0 && (
                 <ul className="mt-4 grid gap-2">
                   {p.list.map((item) => (

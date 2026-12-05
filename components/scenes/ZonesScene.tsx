@@ -3,6 +3,7 @@
 import { useRef, useState } from "react";
 import { Bell } from "lucide-react";
 import { zones } from "@/content";
+import { Accent } from "../Accent";
 import { Phone } from "../app/kit";
 import { EditZoneScreen, ZonesScreen } from "../app/screens";
 import { useScrollProgress } from "./hooks";
@@ -32,10 +33,16 @@ export function ZonesScene() {
     <div ref={ref} className="grid grid-cols-[minmax(0,1fr)] gap-12 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center lg:gap-16">
       <div className="max-w-xl">
         <h2 id={`${zones.id}-title`} className="h2" data-reveal>
-          {zones.title}
+          <Accent text={zones.title} word={zones.accent} />
         </h2>
         <p className="lead mt-5" data-reveal>
           {zones.lead}
+        </p>
+
+        {/* большой момент: радиус из фактов */}
+        <p className="mt-8 flex flex-wrap items-end gap-x-4 gap-y-1" data-reveal>
+          <span className="giant giant--wide whitespace-nowrap text-blue-600">{zones.big.value}</span>
+          <span className="pb-2 text-lg font-semibold">{zones.big.label}</span>
         </p>
 
         <p id="zone-radius" className="mt-8 font-semibold">
@@ -65,7 +72,7 @@ export function ZonesScene() {
         </ul>
       </div>
 
-      <div className="relative mx-auto flex items-end justify-center">
+      <div className="relative order-first mx-auto flex items-end justify-center lg:order-none">
         <div className="absolute top-10 right-[58%] hidden w-[14.5rem] -rotate-6 sm:block" aria-hidden="true">
           <Phone label="" hidden>
             <ZonesScreen />
