@@ -4,6 +4,8 @@
 /* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V3 · weakest: V, the section order is the brief's own; variety comes from the compositions, not the order */
 /* Hallmark · waive 47b · one frame on the page, the parent app map screen inside · parents of KEEPO Kids will live in this map screen, so the phone frame carries the product itself */
 /* Hallmark · waive 84 · the parent app does not run yet · KEEPO Kids is still in development, so the map screen is built and the app-map-screen slot takes the real capture later */
+/* Hallmark · waive 26b · no form control and no aria-disabled anywhere on the page · KEEPO Kids has no form yet; contact goes through Telegram, Instagram and email links, and the menu toggle is never disabled */
+/* Hallmark · dropped clip-fabric · it was the clipPath of the old drawn clip illustration; the formats diagram draws the fabric as a plain rectangle and needs no clip */
 @import "tailwindcss";
 @import "./tokens.css";
 @import "./base.css" layer(base);

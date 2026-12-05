@@ -5,7 +5,7 @@ import { MapScreen } from "../MapScreen";
 export function Hero() {
   return (
     <section id="top" aria-labelledby="hero-title" className="relative overflow-hidden">
-      <div className="container-page grid items-center gap-14 pt-10 pb-16 sm:pt-14 lg:grid-cols-[1.08fr_0.92fr] lg:gap-10 lg:pt-20 lg:pb-28">
+      <div className="container-page grid items-center gap-14 pt-10 pb-16 sm:pt-14 lg:grid-cols-[1.08fr_0.92fr] lg:gap-10 lg:pt-14 lg:pb-20">
         <div>
           <h1
             id="hero-title"
@@ -31,10 +31,11 @@ export function Hero() {
             </a>
           </div>
 
-          <ul className="mt-10 flex flex-col gap-3 text-[0.9375rem] font-semibold sm:flex-row sm:flex-wrap sm:gap-x-6">
+          {/* три факта: ровная строка из трёх колонок, без одинокого пункта */}
+          <ul className="mt-10 grid gap-3 text-[0.9375rem] leading-snug font-semibold sm:grid-cols-3 sm:gap-6">
             {hero.facts.map((f) => (
-              <li key={f} className="flex items-center gap-2">
-                <Check className="size-[1.125rem] text-teal" strokeWidth={2.5} aria-hidden="true" />
+              <li key={f} className="flex items-start gap-2">
+                <Check className="mt-px size-[1.125rem] shrink-0 text-teal" strokeWidth={2.5} aria-hidden="true" />
                 {f}
               </li>
             ))}
