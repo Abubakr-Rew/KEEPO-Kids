@@ -4,12 +4,14 @@
  * Пары текст/фон проверены: обычный текст не ниже 4.5:1, крупный и иконки не ниже 3:1.
  */
 @theme static {
-  /* бумага и поверхности */
-  --color-paper: #faf8f4;
+  /* бумага и поверхности: прохладная минеральная бумага вместо кремовой,
+     тепло дают солнечный акцент и песочная поверхность для «заботливых» блоков */
+  --color-paper: oklch(97.6% 0.005 165);
+  --color-mist: oklch(94.6% 0.013 170);
   --color-sand: #f1ece2;
   --color-surface: oklch(99.6% 0.002 180);
-  --color-line: #e3ddd1;
-  --color-line-strong: #cfc7b8;
+  --color-line: oklch(89.5% 0.012 170);
+  --color-line-strong: oklch(82% 0.016 170);
 
   /* текст */
   --color-ink: #10292f;
@@ -42,6 +44,7 @@
   --color-map-avenue-edge: oklch(84% 0.07 85);
 
   /* шрифты */
+  /* Nunito 800 для заголовков, Source Sans 3 (400/600) для текста: три жирности на всю страницу */
   --font-display: var(--font-nunito), ui-rounded, system-ui, sans-serif;
   --font-sans: var(--font-body-face), system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-mono: ui-monospace, "Cascadia Mono", Consolas, monospace;

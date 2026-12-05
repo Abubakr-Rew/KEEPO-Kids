@@ -29,7 +29,7 @@ export function Header() {
   }, [open]);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-line/80 bg-paper/95 backdrop-blur-sm supports-[backdrop-filter]:bg-paper/85">
+    <header className="sticky top-0 z-40 border-b border-line bg-paper">
       <div className="container-page flex h-16 items-center justify-between gap-4 lg:h-[4.5rem]">
         <a
           href="#top"

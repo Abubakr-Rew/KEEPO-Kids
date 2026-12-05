@@ -1,22 +1,39 @@
 import { formats } from "@/content";
 import { FormatArt } from "../FormatArt";
-import { SectionHead, delay } from "../ui";
+import { Ph, SectionHead, delay } from "../ui";
 
 export function Formats() {
   return (
     <section id={formats.id} aria-labelledby={`${formats.id}-title`} className="section border-t border-line">
       <div className="container-page">
         <SectionHead id={formats.id} title={formats.title} lead={formats.lead} />
-        <ul className="mt-12 grid gap-4 sm:grid-cols-3 sm:gap-6 lg:mt-16 lg:gap-10">
-          {formats.items.map((f, i) => (
-            <li key={f.kind} className="flex items-center gap-5 sm:block" data-reveal style={delay(i)}>
-              <div className="w-36 shrink-0 rounded-[var(--radius-lg)] bg-surface px-3 py-4 ring-1 ring-line sm:w-auto sm:px-6 sm:py-8">
+
+        <figure className="mt-12 lg:mt-16" data-reveal>
+          {/* одна общая схема на всю ширину; слот "device-photo" примет фото устройства */}
+          <div
+            className="grid grid-cols-3 gap-3 rounded-[var(--radius-xl)] bg-mist px-3 py-8 sm:gap-8 sm:px-10 sm:py-12 lg:px-16 lg:py-14"
+            data-slot="device-photo"
+            data-alt={formats.diagramLabel}
+            role="img"
+            aria-label={formats.diagramLabel}
+          >
+            {formats.items.map((f) => (
+              <div key={f.kind} className="mx-auto w-full max-w-[15rem]">
                 <FormatArt kind={f.kind} />
               </div>
-              <div>
-                <h3 className="text-xl font-extrabold sm:mt-5">{f.title}</h3>
-                <p className="mt-1 text-ink-soft">{f.text}</p>
-              </div>
+            ))}
+          </div>
+          <figcaption className="mt-3 text-[0.9375rem] text-ink-soft">
+            <Ph>{formats.photoCaption}</Ph>
+          </figcaption>
+        </figure>
+
+        {/* подписи стоят под своими схемами */}
+        <ul className="mt-8 grid grid-cols-3 gap-3 sm:gap-8 sm:px-10 lg:px-16">
+          {formats.items.map((f, i) => (
+            <li key={f.kind} className="text-center" data-reveal style={delay(i)}>
+              <h3 className="text-[length:var(--text-title)] leading-tight font-extrabold">{f.title}</h3>
+              <p className="mt-1 text-[0.9375rem] text-ink-soft sm:text-base">{f.text}</p>
             </li>
           ))}
         </ul>

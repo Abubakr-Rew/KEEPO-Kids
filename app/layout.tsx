@@ -1,18 +1,18 @@
 import type { Metadata, Viewport } from "next";
-import { Nunito, Nunito_Sans } from "next/font/google";
+import { Nunito, Source_Sans_3 } from "next/font/google";
 import { site } from "@/content";
 import "./globals.css";
 
 const nunito = Nunito({
   subsets: ["latin", "cyrillic"],
-  weight: ["700", "800", "900"],
+  weight: ["800"],
   variable: "--font-nunito",
   display: "swap",
 });
 
-const nunitoSans = Nunito_Sans({
+const sourceSans = Source_Sans_3({
   subsets: ["latin", "cyrillic"],
-  weight: ["400", "600", "700"],
+  weight: ["400", "600"],
   variable: "--font-body-face",
   display: "swap",
 });
@@ -33,14 +33,14 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#faf8f4",
+  themeColor: "#f4f8f6",
   width: "device-width",
   initialScale: 1,
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="ru" className={`${nunito.variable} ${nunitoSans.variable}`} suppressHydrationWarning>
+    <html lang="ru" className={`${nunito.variable} ${sourceSans.variable}`} suppressHydrationWarning>
       <head>
         {/* Включает анимации появления только если JS доступен */}
         <script

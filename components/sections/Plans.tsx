@@ -1,6 +1,5 @@
 import { Info } from "lucide-react";
 import { plans } from "@/content";
-import { Icon } from "../Icon";
 import { SectionHead, delay } from "../ui";
 
 export function Plans() {
@@ -14,7 +13,7 @@ export function Plans() {
           </p>
         </SectionHead>
 
-        <ul className="mt-12 grid gap-5 md:grid-cols-3 lg:mt-16 lg:gap-6">
+        <ul className="mt-12 grid gap-5 lg:mt-16 lg:grid-cols-3 lg:gap-6">
           {plans.items.map((p, i) => {
             const featured = "price" in p;
             return (
@@ -26,17 +25,14 @@ export function Plans() {
                 data-reveal
                 style={delay(i)}
               >
-                <div className="flex items-center justify-between gap-3">
-                  <span className="grid size-11 place-items-center rounded-full bg-teal-wash text-teal">
-                    <Icon name={p.icon} className="size-5" />
-                  </span>
-                  <span className="rounded-full border border-line-strong px-3 py-1 text-[0.8125rem] font-bold text-ink-soft">
+                <div className="flex flex-wrap items-start justify-between gap-x-3 gap-y-2">
+                  <h3 className="text-[length:var(--text-title)] leading-tight font-extrabold">{p.title}</h3>
+                  <span className="shrink-0 rounded-full border border-line-strong px-3 py-1 text-[0.875rem] font-semibold whitespace-nowrap text-ink-soft">
                     {plans.badge}
                   </span>
                 </div>
-                <h3 className="mt-6 text-xl font-extrabold">{p.title}</h3>
                 {featured && (
-                  <p className="mt-2 font-display text-[1.75rem] leading-tight font-black text-teal">{p.price}</p>
+                  <p className="mt-2 font-display text-[1.75rem] leading-tight font-extrabold text-teal">{p.price}</p>
                 )}
                 <p className="mt-3 text-ink-soft">{p.text}</p>
                 {p.list.length > 0 && (

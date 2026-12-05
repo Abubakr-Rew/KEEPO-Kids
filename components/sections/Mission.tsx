@@ -24,7 +24,7 @@ export function Mission() {
           {mission.title}
         </h2>
         <figure className="mt-6 max-w-4xl" data-reveal>
-          <blockquote className="font-display text-[clamp(1.625rem,1.1rem+2.2vw,2.75rem)] leading-[1.22] font-bold tracking-[-0.015em]">
+          <blockquote className="font-display text-[clamp(1.625rem,1.1rem+2.2vw,2.75rem)] leading-[1.22] font-semibold tracking-[-0.015em]">
             <p>«{mission.quote}»</p>
           </blockquote>
           <figcaption className="mt-8 font-semibold text-ink-on-dark">— {mission.author}</figcaption>

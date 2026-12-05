@@ -6,15 +6,18 @@ import { SectionHead, delay } from "../ui";
 export function AppFeatures() {
   return (
     <section id={app.id} aria-labelledby={`${app.id}-title`} className="section bg-sand">
-      <div className="container-page grid gap-14 lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:gap-16">
-        <div>
+      <div className="container-page grid gap-12 lg:grid-cols-12 lg:items-center lg:gap-8">
+        <div className="lg:col-span-6">
           <SectionHead id={app.id} title={app.title} lead={app.lead} />
-          <ul className="mt-10 divide-y divide-line-strong/70 border-y border-line-strong/70">
+          <ul className="mt-10 border-t border-line-strong">
             {app.features.map((f, i) => (
-              <li key={f.title} className="flex gap-4 py-5" data-reveal style={delay(i)}>
-                <span className="grid size-11 shrink-0 place-items-center rounded-full bg-surface text-teal ring-1 ring-line">
-                  <Icon name={f.icon} className="size-5" />
-                </span>
+              <li
+                key={f.title}
+                className="flex items-start gap-4 border-b border-line-strong py-5"
+                data-reveal
+                style={delay(i)}
+              >
+                <Icon name={f.icon} className="mt-0.5 size-6 shrink-0 text-teal" />
                 <span>
                   <span className="block font-display text-lg leading-snug font-extrabold">{f.title}</span>
                   <span className="mt-0.5 block text-ink-soft">{f.text}</span>
@@ -23,7 +26,7 @@ export function AppFeatures() {
             ))}
           </ul>
         </div>
-        <div data-reveal>
+        <div className="lg:col-span-5 lg:col-start-8" data-reveal>
           <NotificationsScreen />
         </div>
       </div>

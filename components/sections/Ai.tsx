@@ -1,70 +1,78 @@
-import { ChevronRight, Satellite } from "lucide-react";
+import { Satellite } from "lucide-react";
 import { ai } from "@/content";
 import { Icon } from "../Icon";
-import { SectionHead, delay } from "../ui";
+import { delay } from "../ui";
 
 export function Ai() {
   return (
     <section id={ai.id} aria-labelledby={`${ai.id}-title`} className="section">
       <div className="container-page">
-        <SectionHead id={ai.id} title={ai.title} lead={ai.lead} />
+        {/* шапка секции: заголовок слева, вводная справа */}
+        <div className="grid gap-5 lg:grid-cols-12 lg:items-end lg:gap-8" data-reveal>
+          <h2 id={`${ai.id}-title`} className="h2 lg:col-span-5">
+            {ai.title}
+          </h2>
+          <p className="lead lg:col-span-6 lg:col-start-7">{ai.lead}</p>
+        </div>
 
-        {/* схема: датчик → модель → родитель */}
-        <ol className="mt-12 grid gap-3 md:grid-cols-[1fr_auto_1fr_auto_1fr] md:items-stretch lg:mt-16">
+        {/* схема: датчик → модель на устройстве → родитель */}
+        <ol className="relative mt-14 grid gap-8 md:grid-cols-3 md:gap-8 lg:mt-20">
+          <span
+            className="absolute top-7 right-[16.66%] left-[16.66%] hidden h-px bg-line-strong md:block"
+            aria-hidden="true"
+          />
           {ai.pipeline.map((step, i) => (
-            <li key={step.title} className="contents">
-              {i > 0 && (
-                <span className="hidden items-center justify-center text-line-strong md:flex" aria-hidden="true">
-                  <ChevronRight className="size-7" />
-                </span>
-              )}
-              <div
-                className={`flex gap-4 rounded-[var(--radius-lg)] border p-5 md:flex-col md:p-6 ${
-                  i === 1 ? "border-teal bg-teal text-on-teal" : "border-line bg-surface"
+            <li
+              key={step.title}
+              className="relative flex gap-5 md:flex-col md:items-center md:gap-5 md:text-center"
+              data-reveal
+              style={delay(i)}
+            >
+              <span
+                className={`relative grid size-14 shrink-0 place-items-center rounded-full ${
+                  i === 1
+                    ? "bg-teal text-sun"
+                    : "border-[1.5px] border-line-strong bg-paper text-teal"
                 }`}
-                data-reveal
-                style={delay(i)}
               >
-                <span
-                  className={`grid size-12 shrink-0 place-items-center rounded-full ${
-                    i === 1 ? "bg-on-teal/15 text-sun" : "bg-teal-wash text-teal"
-                  }`}
-                >
-                  <Icon name={step.icon} className="size-6" />
+                <Icon name={step.icon} className="size-6" />
+              </span>
+              <span className="md:max-w-[16rem]">
+                <span className="block font-display text-[length:var(--text-title)] leading-tight font-extrabold">
+                  {step.title}
                 </span>
-                <span>
-                  <span className="block font-display text-lg font-extrabold">
-                    <span className="sr-only">Шаг {i + 1}. </span>
-                    {step.title}
-                  </span>
-                  <span className={`mt-1 block ${i === 1 ? "text-on-teal" : "text-ink-soft"}`}>{step.text}</span>
-                </span>
-              </div>
+                <span className="mt-1.5 block text-ink-soft">{step.text}</span>
+              </span>
             </li>
           ))}
         </ol>
 
-        {/* распознаваемые состояния */}
-        <h3 className="mt-16 text-[1.5rem] font-extrabold lg:mt-24" data-reveal>
-          {ai.statesTitle}
-        </h3>
-        <ul className="mt-7 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
-          {ai.states.map((s, i) => (
-            <li
-              key={s.label}
-              className="flex flex-col items-start gap-4 rounded-[var(--radius-md)] border border-line bg-surface p-4 sm:p-5"
-              data-reveal
-              style={delay(i)}
-            >
-              <Icon name={s.icon} className="size-7 text-teal" />
-              <span className="font-display leading-tight font-extrabold">{s.label}</span>
-            </li>
-          ))}
-        </ul>
+        {/* распознаваемые состояния: строки с линиями, иконка в строку */}
+        <div className="mt-20 grid gap-8 border-t border-line pt-12 lg:mt-28 lg:grid-cols-12 lg:gap-8 lg:pt-16">
+          <h3
+            className="text-[length:var(--text-title)] leading-tight font-extrabold lg:col-span-4"
+            data-reveal
+          >
+            {ai.statesTitle}
+          </h3>
+          <ul className="grid sm:grid-cols-2 sm:gap-x-10 lg:col-span-8">
+            {ai.states.map((s, i) => (
+              <li
+                key={s.label}
+                className="flex min-h-16 items-center gap-4 border-b border-line py-4"
+                data-reveal
+                style={delay(i)}
+              >
+                <Icon name={s.icon} className="size-6 shrink-0 text-teal" />
+                <span className="font-display text-lg leading-snug font-extrabold">{s.label}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
 
-        {/* батарея */}
+        {/* батарея: одно вместилище, два состояния через линию */}
         <div
-          className="mt-16 grid gap-8 rounded-[var(--radius-xl)] bg-sand p-7 sm:p-10 lg:mt-24 lg:grid-cols-[1fr_1.1fr] lg:items-center lg:gap-14 lg:p-14"
+          className="mt-20 grid gap-8 rounded-[var(--radius-xl)] bg-mist p-7 sm:p-10 lg:mt-28 lg:grid-cols-[1fr_1.1fr] lg:items-center lg:gap-14 lg:p-14"
           data-reveal
         >
           <div>
@@ -73,7 +81,6 @@ export function Ai() {
             </h3>
             <p className="mt-4 text-ink-soft">{ai.battery.text}</p>
           </div>
-          {/* одно вместилище: два состояния разделены линией, без карточек внутри */}
           <dl className="grid divide-y divide-line-strong sm:grid-cols-2 sm:divide-x sm:divide-y-0">
             <div className="pb-5 sm:pr-8 sm:pb-0">
               <dt className="flex items-center gap-2 font-semibold text-ink-soft">

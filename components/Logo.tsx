@@ -18,7 +18,7 @@ export function Logo({ tone = "dark" }: { tone?: "dark" | "light" }) {
   return (
     <span className="inline-flex items-center gap-2">
       <LogoMark />
-      <span className={`font-display text-[1.375rem] font-black leading-none tracking-[-0.02em] ${word}`}>
+      <span className={`font-display text-[1.375rem] font-extrabold leading-none tracking-[-0.02em] ${word}`}>
         KEEPO
         <span className={`ml-1 font-extrabold ${kids}`}>Kids</span>
       </span>
