@@ -1,55 +1,40 @@
 /**
- * Схема ношения трекера в трёх форматах.
- * Это схема, а не иллюстрация: сам трекер везде один и тот же (бирюзовая «галька»
- * с жёлтой точкой), меняется только крепление.
+ * Три формата трекера в стиле значка из экрана «Привязка трекера» (UI kit):
+ * тёмно-синий корпус с синей точкой; меняется только крепление.
  */
-type Kind = "clip" | "bracelet" | "pendant";
+export type FormatKind = "clip" | "bracelet" | "pendant";
 
-function Pebble({ x, y }: { x: number; y: number }) {
+function Body({ x, y, w = 20, h = 32 }: { x: number; y: number; w?: number; h?: number }) {
   return (
-    <g transform={`translate(${x} ${y})`}>
-      <rect x="-26" y="-22" width="52" height="44" rx="20" fill="var(--color-navy)" stroke="var(--color-navy-deep)" strokeWidth="2" />
-      <circle cx="0" cy="0" r="9" fill="none" stroke="var(--color-paper)" strokeWidth="1.5" strokeDasharray="2.4 2" />
-      <circle cx="0" cy="0" r="4" fill="var(--color-gold)" />
+    <g>
+      <rect x={x} y={y} width={w} height={h} rx={w / 2.2} fill="var(--color-navy)" />
+      <rect x={x + w / 2 - 3} y={y + 5} width="6" height="2.2" rx="1.1" fill="var(--color-pale-strong)" />
+      <circle cx={x + w / 2} cy={y + h * 0.58} r={w * 0.17} fill="var(--color-blue)" />
     </g>
   );
 }
 
-export function FormatArt({ kind }: { kind: Kind }) {
+export function FormatArt({ kind, className = "size-10" }: { kind: FormatKind; className?: string }) {
   return (
-    <svg viewBox="0 0 200 160" className="diagram h-auto w-full" aria-hidden="true" focusable="false">
+    <svg viewBox="0 0 64 64" className={className} aria-hidden="true" focusable="false">
       {kind === "clip" && (
-        <g>
-          {/* край одежды со швом */}
-          <rect x="34" y="56" width="132" height="96" rx="10" fill="var(--color-surface)" stroke="var(--color-line-strong)" strokeWidth="1.75" />
-          <path d="M46 70 L154 70" stroke="var(--color-line-strong)" strokeWidth="1.75" strokeDasharray="5 4" />
-          {/* зажим */}
-          <rect x="92" y="32" width="16" height="46" rx="6" fill="var(--color-ink-soft)" />
-          <Pebble x={100} y={90} />
-        </g>
+        <>
+          <path d="M26 22V11a6 6 0 0 1 12 0v11" fill="none" stroke="var(--color-muted)" strokeWidth="3" strokeLinecap="round" />
+          <Body x={22} y={18} />
+        </>
       )}
-
       {kind === "bracelet" && (
-        <g>
-          {/* ремешок в перспективе */}
-          <ellipse cx="100" cy="80" rx="70" ry="30" fill="none" stroke="var(--color-ink-soft)" strokeWidth="13" />
-          <Pebble x={100} y={108} />
-        </g>
+        <>
+          <ellipse cx="32" cy="34" rx="25" ry="15" fill="none" stroke="var(--color-pale-strong)" strokeWidth="7" />
+          <Body x={23} y={17} w={18} h={30} />
+        </>
       )}
-
       {kind === "pendant" && (
-        <g>
-          {/* шнурок */}
-          <path
-            d="M44 14 C 54 66, 80 92, 100 94 C 120 92, 146 66, 156 14"
-            fill="none"
-            stroke="var(--color-ink-soft)"
-            strokeWidth="4"
-            strokeLinecap="round"
-          />
-          <circle cx="100" cy="97" r="6" fill="none" stroke="var(--color-ink-soft)" strokeWidth="3" />
-          <Pebble x={100} y={124} />
-        </g>
+        <>
+          <path d="M12 4 32 21 52 4" fill="none" stroke="var(--color-muted)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+          <circle cx="32" cy="22" r="3" fill="none" stroke="var(--color-muted)" strokeWidth="2" />
+          <Body x={22} y={25} h={32} />
+        </>
       )}
     </svg>
   );
