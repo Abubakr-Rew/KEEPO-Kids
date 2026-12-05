@@ -1,142 +1,123 @@
 /*
- * KEEPO Kids — токены дизайн-системы.
+ * KEEPO Kids — токены дизайн-системы. Источник: UI kit приложения (design/ui-kit.png).
  * Все цвета, шрифты, размеры, радиусы, тени и кривые живут только здесь.
- * Палитра снята с логотипа (public/logo-source.jpg).
- * Пары текст/фон проверены: обычный текст не ниже 4.5:1, крупный и иконки не ниже 3:1.
- * Белый текст только на navy-600 и темнее или на sky-700 и темнее; золотистый не для текста на светлом.
+ *
+ * Контраст (проверено):
+ *   текст navy на bg 13:1 · muted на bg 4.55:1, на белом 4.84:1 · muted-strong на pale 4.82:1
+ *   белый на blue-600 5.25:1 · blue-600 на pale 4.66:1, на белом 5.25:1
+ *   green на mint 4.88:1 · amber на amber-wash 4.76:1 · red на red-wash 4.61:1
+ *   on-navy-soft на navy 8.08:1
+ * #3478F6 (blue) — только графика: метки, геозоны, переключатели, иконки (3.82:1 к bg).
  */
 @theme static {
-  /* ── Цвета логотипа (сняты с public/logo-source.jpg) ──
-     K: #1B3A57 · светло-голубой: #CEE9FC · небесный: #B6DAF4 · кремовый: #FAEEDA · золотистый: #AE9458 */
+  /* ── UI kit ── */
+  --color-navy: #182d4b;
+  --color-blue: #3478f6;
+  --color-blue-600: #2a66d9;
+  --color-blue-700: #245ac4;
+  --color-pale: #eaf2ff;
+  --color-pale-strong: #d9e7ff;
+  --color-bg: #f6f8fb;
+  --color-white: #ffffff;
+  --color-line: #e5ebf2;
+  --color-muted: #62738a;
+  --color-muted-strong: #5b6b82;
+  --color-green: #237655;
+  --color-mint: #e6f4ec;
+  --color-amber: #986018;
+  --color-amber-wash: #fff3de;
+  --color-red: #b5454a;
+  --color-red-wash: #fbeaea;
 
-  /* тёмно-синий: шкала вокруг цвета буквы K (800) */
-  --color-navy-50: #f1f8ff;
-  --color-navy-100: #e2eefb;
-  --color-navy-200: #c5dcf3;
-  --color-navy-300: #9bbfe3;
-  --color-navy-400: #6597c7;
-  --color-navy-500: #3f76a9;
-  --color-navy-600: #2a5e8d;
-  --color-navy-700: #224c72;
-  --color-navy-800: #1b3a57;
-  --color-navy-900: #0d243a;
-  --color-navy: #1b3a57;
-  --color-navy-deep: #0d243a;
-  --color-navy-deeper: #08192a;
-  --color-navy-line: #385572;
+  /* производные: тёмные блоки, переключатель, корпус телефона */
+  --color-on-navy: #ffffff;
+  --color-on-navy-soft: #b9c7da;
+  --color-signal: #8fb4ff;
+  --color-navy-line: #2f4566;
+  --color-navy-raised: #213a5e;
+  --color-toggle-off: #b4bfcc;
+  --color-bezel: #0f1b2e;
+  --color-zone: rgb(52 120 246 / 0.14);
+  --color-zone-strong: rgb(52 120 246 / 0.22);
+  --color-offline-ring: #a3adb9;
 
-  /* голубой: 200 и 300 взяты из волны логотипа */
-  --color-sky-50: #f3faff;
-  --color-sky-100: #e4f3fe;
-  --color-sky-200: #cee9fc;
-  --color-sky-300: #b6daf4;
-  --color-sky-400: #8ec2e6;
-  --color-sky-500: #64a6d3;
-  --color-sky-600: #3c88b8;
-  --color-sky-700: #1e6a96;
-  --color-sky-800: #105073;
-  --color-sky-900: #073955;
-  --color-sky: #cee9fc;
+  /* иллюстративная карта из kit */
+  --color-map-land: #eaf0ec;
+  --color-map-block: #e0e6e1;
+  --color-map-park: #d2e6d2;
+  --color-map-water: #c5e4ef;
+  --color-map-road: #ffffff;
+  --color-map-label: #56635a;
+  --color-map-place: #30415a;
 
-  /* тёплые акценты: кремовый только в «Миссии», золотистый только мелкими деталями */
-  --color-cream: #faeeda;
-  --color-gold: #ae9458;
-  --color-gold-bright: #d4b36a;
-  --color-gold-ink: #7d5d23;
+  /* аватар ребёнка (Айдана) */
+  --color-avatar-bg: #ddedfb;
+  --color-avatar-skin: #f0bc96;
+  --color-avatar-cheek: #e9a283;
+  --color-avatar-hair: #2b3a55;
+  --color-avatar-shirt: #cdead9;
+  --color-avatar-mouth: #8a4f43;
 
-  /* сигнальный цвет тревоги и SOS в макете приложения */
-  --color-alert: #c52c2a;
-  --color-alert-wash: #ffe9e5;
+  /* логотип: кремовый и золотистый живут только внутри значка */
+  --color-logo-navy: #1b3a57;
+  --color-logo-sky: #cee9fc;
+  --color-logo-wave: #b6daf4;
+  --color-logo-cream: #faeeda;
+  --color-logo-gold: #ae9458;
+  --color-logo-kids: #1e6a96;
+  --color-logo-pin: #ffffff;
 
-  /* бумага и поверхности: белый и очень светлый голубой */
-  --color-paper: #f3faff;
-  --color-surface: #fdfeff;
-  --color-mist: #e4f3fe;
-  --color-haze: #d7e5f1;
-  --color-haze-strong: #b8cee0;
-  --color-line: #d7e5f1;
-  --color-line-strong: #b8cee0;
+  /* шрифт: Inter, как в kit */
+  --font-sans: var(--font-inter), system-ui, -apple-system, "Segoe UI", sans-serif;
 
-  /* текст */
-  --color-ink: #1b3a57;
-  --color-slate: #475d73;
-  --color-ink-soft: #475d73;
-  --color-ink-on-dark: #c5dcf3;
-  --color-on-navy: #fbfdff;
+  /* шкала текста */
+  --text-display: clamp(2.375rem, 1.55rem + 3.1vw, 3.75rem);
+  --text-section: clamp(1.875rem, 1.35rem + 2vw, 2.75rem);
+  --text-title: clamp(1.1875rem, 1.1rem + 0.35vw, 1.375rem);
+  --text-lead: clamp(1.0625rem, 1.02rem + 0.2vw, 1.1875rem);
 
-  /* карта в макете приложения: холодная, геозона голубая */
-  --color-map-land: #f1f6f9;
-  --color-map-block: #e2ebf1;
-  --color-map-building: #d2dee9;
-  --color-map-school: #b6daf4;
-  --color-map-park: #d0eee3;
-  --color-map-water: #b6daf4;
-  --color-map-road: #fdfeff;
-  --color-map-road-edge: #ced7e0;
-  --color-map-avenue: #fdfeff;
-  --color-map-avenue-edge: #b8cee0;
-
-  /* шрифты */
-  /* Nunito 800 для заголовков, Source Sans 3 (400/600) для текста: три жирности на всю страницу */
-  --font-display: var(--font-nunito), ui-rounded, system-ui, sans-serif;
-  --font-sans: var(--font-body-face), system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
-
-  /* шкала текста (свои имена, не перекрывают шкалу Tailwind) */
-  --text-display: clamp(2.375rem, 1.6rem + 3.4vw, 3.875rem);
-  --text-section: clamp(1.875rem, 1.2rem + 2.6vw, 3rem);
-  --text-title: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
-  --text-lead: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
-  --text-statement: clamp(1.75rem, 1.1rem + 2.8vw, 3.25rem);
-
-  /* радиусы: один на уровень вложенности */
-  --radius-sm: 0.5rem;
-  --radius-md: 0.875rem;
-  --radius-lg: 1.375rem;
-  --radius-xl: 2rem;
+  /* радиусы kit: карточки 18 px */
+  --radius-sm: 10px;
+  --radius-control: 14px;
+  --radius-card: 18px;
+  --radius-block: 28px;
   --radius-pill: 999px;
 
-  /* тени: всегда со смещением и мягким размытием */
-  --shadow-soft: 0 1px 2px rgb(27 58 87 / 0.06), 0 8px 24px -12px rgb(27 58 87 / 0.2);
-  --shadow-device: 0 2px 4px rgb(27 58 87 / 0.08), 0 30px 60px -30px rgb(13 36 58 / 0.5);
-  --shadow-sheet: 0 -8px 24px -16px rgb(27 58 87 / 0.35);
-  --shadow-control: 0 1px 2px rgb(27 58 87 / 0.12), 0 4px 10px -4px rgb(27 58 87 / 0.25);
+  /* тени */
+  --shadow-card: 0 1px 2px rgb(24 45 75 / 0.04), 0 10px 28px -14px rgb(24 45 75 / 0.18);
+  --shadow-float: 0 2px 4px rgb(24 45 75 / 0.06), 0 10px 22px -10px rgb(24 45 75 / 0.3);
+  --shadow-device: 0 2px 6px rgb(24 45 75 / 0.12), 0 48px 80px -40px rgb(24 45 75 / 0.55);
+  --shadow-scr: 0 1px 2px rgb(24 45 75 / 0.05), 0 4px 12px -6px rgb(24 45 75 / 0.16);
+  --shadow-button: 0 12px 22px -12px rgb(42 102 217 / 0.65);
 
-  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
-  --ease-rise: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
   --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 :root {
-  --space-3xs: 2px;
-  --space-2xs: 4px;
-  --space-xs: 8px;
-  --space-sm: 12px;
-  --space-md: 16px;
-  --space-lg: 24px;
-  --space-xl: 40px;
-  --space-2xl: 64px;
-  --space-3xl: 96px;
-  --space-4xl: 144px;
+  /* сетка 8 pt */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 40px;
+  --space-8: 48px;
+  --space-9: 64px;
+  --space-10: 80px;
+  --space-11: 96px;
 
   --dur-micro: 120ms;
   --dur-short: 200ms;
-  --dur-long: 480ms;
-  --dur-rise: 900ms;
-
-  /* движение: блик на кнопке, подсветка карточек под курсором */
-  --color-shine: oklch(100% 0 0 / 0.32);
-  --color-spot: rgb(60 136 184 / 0.13);
-  --color-spot-on-navy: rgb(206 233 252 / 0.12);
-  --shadow-lift: 0 10px 24px -10px rgb(13 36 58 / 0.55);
+  --dur-mid: 400ms;
+  --dur-long: 700ms;
 
   --container: 72rem;
   --gutter: 20px;
   --section-gap: 72px;
   --header-h: 64px;
-
-  --z-sticky-nav: 300;
-  --z-skip: 400;
 }
 
 @media (min-width: 640px) {
@@ -144,5 +125,5 @@
 }
 
 @media (min-width: 1024px) {
-  :root { --section-gap: 128px; --header-h: 72px; }
+  :root { --section-gap: 112px; --header-h: 72px; }
 }

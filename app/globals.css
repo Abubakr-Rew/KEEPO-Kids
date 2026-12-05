@@ -1,40 +1,18 @@
-/* Hallmark · shape: kept · genre: editorial · theme: brand · redesign: restyle · copy: verbatim · job: learn and get in touch
- * paper: oklch(98.2% 0.01 240) · accent: oklch(34% 0.063 249) · display: Nunito · body: Source Sans 3 · hero: kept · nav: kept · footer: kept · signature: the logo wave (cream corner, light blue, sky) as hero ground and section edges, with the parent app map screen
- * axes: light/rounded-sans/cool · posture: restrained · contrast: pass · fold: pass · v2.0.0 */
-/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V3 · weakest: V, the section order is the brief's own; variety comes from the compositions, not the order */
-/* Hallmark · waive 47b · one frame on the page, the parent app map screen inside · parents of KEEPO Kids will live in this map screen, so the phone frame carries the product itself */
-/* Hallmark · waive 84 · the parent app does not run yet · KEEPO Kids is still in development, so the map screen is built and the app-map-screen slot takes the real capture later */
-/* Hallmark · waive 26b · no form control and no aria-disabled anywhere on the page · KEEPO Kids has no form yet; contact goes through the Instagram and email links, and the menu toggle is never disabled */
+/* Hallmark · shape: scenes · genre: editorial · theme: custom (UI kit KEEPO Kids) · redesign: full · copy: shortened from facts · job: learn and get in touch
+ * paper: #F6F8FB · accent: #2A66D9 · display: Inter · body: Inter · hero: phone on a geozone orbit · nav: edge-aligned · footer: mast on navy · signature: the parent app built from the UI kit, each scene drives one real screen (orbit and live map, route history, AI verdict, geozone radius, last known, pairing code)
+ * axes: light/neo-grotesk/cool · posture: precise · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: S, the formats are drawn devices, not photographs of the tracker; the slot waits for real photos */
+/* Hallmark · waive 47b · several phone frames on the page · each scene shows one screen of the KEEPO Kids parent app rebuilt from its UI kit, so the frame carries the product itself */
+/* Hallmark · waive 84 · the parent app is not public yet · its screens are rebuilt in HTML from the team's UI kit with sample data (Айдана, 8 лет) */
+/* Hallmark · waive 63 · middle dots inside the phone screens only · the UI kit joins status strings with a middle dot («Айдана · Live», «Иллюстративная карта · пример данных»); outside the phone no string uses it */
+/* Hallmark · waive 54 · capital labels inside the phone screens only · the UI kit sets section labels and street names in capitals; outside the phone no label is tracked or capitalised */
+/* Hallmark · waive 26b · no form control and no aria-disabled anywhere on the page · contact goes through the Instagram and email links */
 /* Hallmark · dropped team · the KEEPO Kids owner asked to remove the Team section; Enactus stays as one line in the footer */
-/* Hallmark · dropped clip-fabric · it was the clipPath of the old drawn clip illustration; the formats diagram draws the fabric as a plain rectangle and needs no clip */
 @import "tailwindcss";
 @import "./tokens.css";
 @import "./base.css" layer(base);
+@import "./screens.css";
 @import "./motion.css";
-
-/* Тёмные секции: семантические токены переключаются на ночные значения,
-   поэтому всё внутри (текст, линии, подложки) перекрашивается само.
-   .on-light возвращает дневные значения внутри светлых карточек и экрана телефона. */
-@layer base {
-  .on-navy {
-    --color-ink: var(--color-on-navy);
-    --color-ink-soft: var(--color-navy-200);
-    --color-line: var(--color-navy-line);
-    --color-line-strong: var(--color-navy-line);
-    --color-paper: var(--color-navy);
-    --color-mist: var(--color-navy-700);
-    --color-spot: var(--color-spot-on-navy);
-  }
-  .on-light {
-    --color-ink: var(--color-navy);
-    --color-ink-soft: var(--color-slate);
-    --color-line: var(--color-haze);
-    --color-line-strong: var(--color-haze-strong);
-    --color-paper: var(--color-sky-50);
-    --color-mist: var(--color-sky-100);
-    color: var(--color-ink);
-  }
-}
 
 @layer components {
   .container-page {
@@ -50,122 +28,150 @@
 
   .h2 {
     font-size: var(--text-section);
-    line-height: 1.1;
-    font-weight: 800;
+    line-height: 1.12;
+    font-weight: 700;
+    letter-spacing: -0.025em;
   }
 
   .lead {
     font-size: var(--text-lead);
     line-height: 1.6;
-    color: var(--color-ink-soft);
-    max-width: 40rem;
+    color: var(--color-muted);
+    max-width: 36rem;
   }
 
+  .on-navy .lead {
+    color: var(--color-on-navy-soft);
+  }
+
+  /* Кнопки kit: основная синяя, вторичная бледно-голубая */
   .btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: var(--space-xs);
-    min-height: 3rem;
-    padding: var(--space-sm) var(--space-lg);
-    border-radius: var(--radius-pill);
-    font-family: var(--font-display);
-    font-weight: 800;
+    gap: var(--space-2);
+    min-height: 3.25rem;
+    padding: var(--space-3) var(--space-5);
+    border-radius: var(--radius-control);
+    font-weight: 600;
     font-size: 1rem;
     line-height: 1.2;
     white-space: nowrap;
     cursor: pointer;
+    text-decoration: none;
     transition:
-      background-color var(--dur-short) var(--ease-out-soft),
-      color var(--dur-short) var(--ease-out-soft),
-      border-color var(--dur-short) var(--ease-out-soft),
-      box-shadow var(--dur-short) var(--ease-out-soft),
-      transform var(--dur-short) var(--ease-out-soft);
+      background-color var(--dur-short) var(--ease-out),
+      color var(--dur-short) var(--ease-out),
+      box-shadow var(--dur-short) var(--ease-out),
+      transform var(--dur-short) var(--ease-out);
   }
 
   .btn:active {
-    transform: translateY(1px);
+    transform: translateY(0);
   }
 
   .btn-primary {
-    background: var(--color-navy);
-    color: var(--color-on-navy);
+    background: var(--color-blue-600);
+    color: var(--color-white);
   }
 
   .btn-primary:hover {
-    background: var(--color-navy-deep);
+    background: var(--color-blue-700);
     transform: translateY(-2px);
-    box-shadow: var(--shadow-lift);
+    box-shadow: var(--shadow-button);
   }
 
-  .btn-ghost:hover {
+  .btn-secondary {
+    background: var(--color-pale);
+    color: var(--color-blue-600);
+  }
+
+  .btn-secondary:hover {
+    background: var(--color-pale-strong);
+    color: var(--color-blue-700);
     transform: translateY(-2px);
   }
 
-  .btn-ghost {
-    background: transparent;
-    color: var(--color-ink);
-    border: 1.5px solid var(--color-line-strong);
+  .btn__arrow {
+    transition: transform var(--dur-short) var(--ease-out);
   }
 
-  .btn-ghost:hover {
-    border-color: var(--color-ink);
+  .btn:hover .btn__arrow {
+    transform: translateX(4px);
   }
 
-  /* Плейсхолдеры [В СКОБКАХ]: заметны, чтобы команда не забыла их заменить */
-  .placeholder {
-    font-family: var(--font-mono);
-    font-size: 0.9em;
-    background: var(--color-sky);
+  /* Бейджи статусов kit */
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    min-height: 1.75rem;
+    padding: 0.25rem 0.75rem;
+    border-radius: var(--radius-pill);
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: 1.2;
+    white-space: nowrap;
+  }
+
+  .badge--live { background: var(--color-mint); color: var(--color-green); }
+  .badge--plan { background: var(--color-pale); color: var(--color-blue-600); }
+  .badge--amber { background: var(--color-amber-wash); color: var(--color-amber); }
+  .badge--red { background: var(--color-red-wash); color: var(--color-red); }
+
+  /* Карточка kit: белая, 18 px, мягкая тень */
+  .card {
+    background: var(--color-white);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-card);
+  }
+
+  /* Квадрат с иконкой, как в списках kit */
+  .icon-tile {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: var(--radius-control);
+    background: var(--color-pale);
+    color: var(--color-blue-600);
+  }
+
+  /* Сегменты kit (переключатель режимов сцены) */
+  .segments {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: var(--space-1);
+    padding: var(--space-1);
+    border-radius: var(--radius-control);
+    background: var(--color-pale);
+  }
+
+  .segments__item {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: 2.75rem;
+    padding: 0 var(--space-4);
+    border-radius: var(--radius-sm);
+    font-weight: 600;
+    font-size: 0.9375rem;
+    color: var(--color-muted-strong);
+    cursor: pointer;
+    transition:
+      background-color var(--dur-short) var(--ease-out),
+      color var(--dur-short) var(--ease-out),
+      box-shadow var(--dur-short) var(--ease-out);
+  }
+
+  .segments__item:hover {
     color: var(--color-navy);
-    border-radius: 0.25rem;
-    padding: 0.05em 0.35em;
-  }
-}
-
-/* ---------- Движение ---------- */
-
-/* Появление при прокрутке и всё остальное движение: app/motion.css */
-
-/* Мягкая пульсация метки ребёнка на карте: единственное «живое» движение */
-@keyframes keepo-ping {
-  0% {
-    transform: scale(0.6);
-    opacity: 0.5;
-  }
-  80%,
-  100% {
-    transform: scale(2.2);
-    opacity: 0;
-  }
-}
-
-.ping {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: keepo-ping 2.8s var(--ease-out-soft) infinite;
-}
-
-/* Сниженное движение: убираем смещения и пульсацию, но оставляем
-   мгновенную смену цвета у кнопок и ссылок как обратную связь. */
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
   }
 
-  .ping {
-    animation: none;
-    opacity: 0;
-  }
-
-  .btn,
-  .btn:active {
-    transform: none;
-    transition-property: background-color, color, border-color;
-  }
-
-  .motion-safe-only {
-    transition: none !important;
-    transform: none !important;
+  .segments__item[aria-pressed="true"] {
+    background: var(--color-white);
+    color: var(--color-blue-600);
+    box-shadow: var(--shadow-card);
   }
 }
