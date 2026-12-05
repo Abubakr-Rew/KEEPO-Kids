@@ -5,7 +5,7 @@ import { Ph } from "../ui";
 
 export function Contact() {
   return (
-    <section id={contact.id} aria-labelledby={`${contact.id}-title`} className="section pt-0">
+    <section id={contact.id} aria-labelledby={`${contact.id}-title`} className="section">
       <div className="container-page">
         <div
           className="on-navy kk-spot grid gap-10 rounded-[var(--radius-xl)] bg-navy px-6 py-12 text-on-navy sm:px-10 lg:grid-cols-[1fr_1fr] lg:items-center lg:gap-16 lg:p-16"
