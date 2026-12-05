@@ -1,12 +1,18 @@
 import type { ReactNode } from "react";
 
-/** Корпус телефона для макетов экранов. Весь макет — одно изображение для скринридера. */
+/**
+ * Корпус телефона для макета экрана. Весь макет — одно изображение для скринридера.
+ * slot: имя слота hallmark; window.hallmarkSlots({ [slot]: "/screens/map.png" })
+ * заменит нарисованный экран настоящим скриншотом приложения.
+ */
 export function PhoneFrame({
   label,
+  slot,
   children,
   className = "",
 }: {
   label: string;
+  slot?: string;
   children: ReactNode;
   className?: string;
 }) {
@@ -14,10 +20,15 @@ export function PhoneFrame({
     <div
       role="img"
       aria-label={label}
-      className={`relative mx-auto w-full max-w-[19rem] rounded-[2.75rem] bg-ink p-2.5 shadow-device ${className}`}
+      className={`relative mx-auto w-full max-w-[18.75rem] rounded-[2.75rem] bg-ink p-2.5 shadow-device ${className}`}
     >
-      <div className="relative overflow-hidden rounded-[2.25rem] bg-paper" aria-hidden="true">
-        <div className="absolute top-2.5 left-1/2 z-20 h-5 w-20 -translate-x-1/2 rounded-full bg-ink" />
+      <div
+        className="relative overflow-hidden rounded-[2.25rem] bg-paper"
+        data-slot={slot}
+        data-alt={label}
+        aria-hidden="true"
+      >
+        <div className="absolute top-2.5 left-1/2 z-20 h-5 w-20 -translate-x-1/2 rounded-full bg-ink" data-keep />
         {children}
       </div>
     </div>

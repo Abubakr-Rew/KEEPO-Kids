@@ -38,6 +38,8 @@ function InstagramGlyph(props: LucideProps) {
       strokeWidth={strokeWidth}
       strokeLinecap="round"
       strokeLinejoin="round"
+      aria-hidden="true"
+      focusable="false"
       {...rest}
     >
       <rect x="3" y="3" width="18" height="18" rx="5" />

@@ -13,9 +13,9 @@ export function Mission() {
         aria-hidden="true"
         focusable="false"
       >
-        <circle cx="300" cy="300" r="290" fill="none" stroke="#24434a" strokeWidth="1.5" />
-        <circle cx="300" cy="300" r="210" fill="none" stroke="#24434a" strokeWidth="1.5" strokeDasharray="6 8" />
-        <circle cx="300" cy="300" r="130" fill="none" stroke="#24434a" strokeWidth="1.5" />
+        <circle cx="300" cy="300" r="290" fill="none" stroke="var(--color-night-line)" strokeWidth="1.5" />
+        <circle cx="300" cy="300" r="210" fill="none" stroke="var(--color-night-line)" strokeWidth="1.5" strokeDasharray="6 8" />
+        <circle cx="300" cy="300" r="130" fill="none" stroke="var(--color-night-line)" strokeWidth="1.5" />
         <circle cx="300" cy="300" r="14" fill="var(--color-sun)" />
       </svg>
 

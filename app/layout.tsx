@@ -13,9 +13,12 @@ const nunito = Nunito({
 const nunitoSans = Nunito_Sans({
   subsets: ["latin", "cyrillic"],
   weight: ["400", "600", "700"],
-  variable: "--font-nunito-sans",
+  variable: "--font-body-face",
   display: "swap",
 });
+
+const SLOTS_SCRIPT = `window.hallmarkSlots = (m) => { for (const [k, v] of Object.entries(m)) { const s = document.querySelector('[data-slot="' + k + '"]'); if (!s) continue; const im = new Image(); im.src = typeof v === 'string' ? v : v.src; im.alt = (typeof v === 'object' && v.alt) || s.dataset.alt || ''; s.querySelectorAll(':scope > img').forEach((o) => o.remove()); s.prepend(im); } };
+document.querySelectorAll('[data-slot] img').forEach((i) => { if (i.complete && !i.naturalWidth) i.remove(); else i.addEventListener('error', () => i.remove(), { once: true }); });`;
 
 export const metadata: Metadata = {
   title: site.title,
@@ -37,14 +40,19 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="ru" className={`${nunito.variable} ${nunitoSans.variable}`}>
+    <html lang="ru" className={`${nunito.variable} ${nunitoSans.variable}`} suppressHydrationWarning>
       <head>
         {/* Включает анимации появления только если JS доступен */}
         <script
           dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }}
         />
       </head>
-      <body>{children}</body>
+      <body>
+        {children}
+        {/* Слоты hallmark: window.hallmarkSlots({ "app-map-screen": "/screens/map.png" })
+            подставит реальный скриншот вместо макета. Битые картинки удаляются. */}
+        <script dangerouslySetInnerHTML={{ __html: SLOTS_SCRIPT }} />
+      </body>
     </html>
   );
 }

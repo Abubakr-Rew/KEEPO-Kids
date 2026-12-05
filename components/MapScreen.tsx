@@ -1,113 +1,181 @@
-import { PersonWalking, Radar, Siren } from "lucide-react";
+import { BatteryMedium, Bell, LocateFixed, Map as MapIcon, PersonWalking, Radar, Siren } from "lucide-react";
 import { hero } from "@/content";
 import { LogoMark } from "./Logo";
 import { PhoneFrame } from "./PhoneFrame";
+
+const minorStreets = [
+  "M90 -4 L104 304",
+  "M208 -4 L222 304",
+  "M-4 210 L324 220",
+  "M-4 44 L212 36",
+];
+
+const buildings: [number, number, number, number][] = [
+  [10, 8, 34, 22], [52, 10, 30, 18], [116, 6, 40, 20], [164, 8, 32, 18],
+  [12, 58, 30, 20], [52, 56, 30, 24], [14, 86, 26, 18], [50, 88, 32, 14],
+  [12, 132, 30, 26], [52, 134, 28, 20], [14, 168, 26, 26], [50, 164, 32, 30],
+  [232, 126, 34, 24], [274, 124, 36, 30], [234, 160, 28, 34], [272, 164, 38, 32],
+  [112, 230, 40, 20], [164, 232, 32, 18], [234, 232, 30, 24], [274, 230, 34, 26],
+];
 
 /** Макет главного экрана родительского приложения: карта, геозона, статус ребёнка. */
 export function MapScreen() {
   const m = hero.mock;
   return (
-    <PhoneFrame label={m.ariaLabel}>
-      {/* шапка приложения */}
-      <div className="flex items-center justify-between px-5 pt-11 pb-3">
-        <div className="flex items-center gap-2">
-          <LogoMark className="size-6" />
-          <span className="font-display text-[0.9375rem] font-extrabold">{m.appTitle}</span>
-        </div>
-        <span className="grid size-8 place-items-center rounded-full bg-sun-wash font-display text-sm font-extrabold text-sun-ink">
-          {m.childName.charAt(0)}
+    <PhoneFrame label={m.ariaLabel} slot="app-map-screen">
+      <div className="relative">
+        {/* карта: улицы, кварталы, парк, река, геозона и трек ребёнка */}
+        <svg viewBox="0 0 320 290" className="map block w-full" role="presentation" aria-hidden="true">
+          <rect width="320" height="290" fill="var(--color-map-land)" />
+          <path
+            d="M226 16 C 262 8, 300 20, 324 40 L 324 98 C 292 106, 254 104, 236 92 C 222 76, 214 40, 226 16 Z"
+            fill="var(--color-map-park)"
+          />
+          <path
+            d="M-10 252 C 40 236, 72 262, 124 252 S 206 270, 250 300 L -10 300 Z"
+            fill="var(--color-map-water)"
+          />
+          {/* двор школы */}
+          <rect x="118" y="132" width="76" height="66" rx="6" fill="var(--color-map-block)" />
+          <rect x="126" y="140" width="54" height="30" rx="3" fill="var(--color-map-school)" />
+          <rect x="128" y="176" width="40" height="16" rx="3" fill="var(--color-map-park)" />
+          <g fill="var(--color-map-building)">
+            {buildings.map(([x, y, w, h]) => (
+              <rect key={`${x}-${y}`} x={x} y={y} width={w} height={h} rx="2.5" />
+            ))}
+          </g>
+          {/* второстепенные улицы */}
+          <g fill="none" strokeLinecap="round">
+            {minorStreets.map((d) => (
+              <path key={d} d={d} stroke="var(--color-map-road-edge)" strokeWidth="10" />
+            ))}
+            {minorStreets.map((d) => (
+              <path key={`${d}-fill`} d={d} stroke="var(--color-map-road)" strokeWidth="7.5" />
+            ))}
+            {/* проспект */}
+            <path d="M-4 118 L324 100" stroke="var(--color-map-avenue-edge)" strokeWidth="17" />
+            <path d="M-4 118 L324 100" stroke="var(--color-map-avenue)" strokeWidth="14" />
+          </g>
+          {/* геозона «Школа» */}
+          <circle
+            cx="156"
+            cy="166"
+            r="58"
+            fill="var(--color-teal)"
+            fillOpacity="0.12"
+            stroke="var(--color-teal)"
+            strokeWidth="1.75"
+            strokeDasharray="5 4"
+          />
+          {/* трек ребёнка: пройденный путь бледнее, последний отрезок ярче */}
+          <path
+            d="M44 268 L 60 246 L 97 228 L 99 196 L 101 168"
+            fill="none"
+            stroke="var(--color-teal)"
+            strokeOpacity="0.4"
+            strokeWidth="4"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+          <path
+            d="M101 168 L 128 164 L 150 165"
+            fill="none"
+            stroke="var(--color-teal)"
+            strokeWidth="4"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+          <circle cx="44" cy="268" r="4.5" fill="var(--color-map-road)" stroke="var(--color-teal)" strokeWidth="2" />
+          {/* ребёнок */}
+          <circle className="ping" cx="152" cy="165" r="15" fill="var(--color-teal)" />
+          <circle cx="152" cy="165" r="12.5" fill="var(--color-map-road)" />
+          <circle cx="152" cy="165" r="9.5" fill="var(--color-teal)" />
+          <circle cx="152" cy="165" r="3.75" fill="var(--color-sun)" />
+          {/* подпись геозоны */}
+          <g transform="translate(156 108)">
+            <rect x="-30" y="-12" width="60" height="24" rx="12" fill="var(--color-surface)" stroke="var(--color-line-strong)" />
+            <text
+              textAnchor="middle"
+              dy="4.25"
+              fontSize="12"
+              fontWeight="600"
+              fill="var(--color-ink)"
+              fontFamily="var(--font-sans)"
+            >
+              {m.zoneName}
+            </text>
+          </g>
+        </svg>
+
+        {/* плавающие элементы карты */}
+        <span className="absolute top-10 left-3 flex items-center gap-1.5 rounded-full bg-surface py-1.5 pr-3 pl-1.5 text-[0.8125rem] font-semibold shadow-control">
+          <LogoMark className="size-5" />
+          KEEPO Kids
+        </span>
+        <span className="absolute right-3 bottom-9 grid size-9 place-items-center rounded-full bg-surface text-teal shadow-control">
+          <LocateFixed className="size-[1.125rem]" strokeWidth={1.75} />
         </span>
       </div>
 
-      {/* карта */}
-      <svg viewBox="0 0 300 260" className="block w-full" role="presentation">
-        <rect width="300" height="260" fill="#ebe8de" />
-        {/* кварталы */}
-        <g fill="#e1ddd0">
-          <rect x="8" y="8" width="86" height="64" rx="6" />
-          <rect x="112" y="8" width="70" height="64" rx="6" />
-          <rect x="200" y="8" width="92" height="64" rx="6" />
-          <rect x="8" y="92" width="86" height="76" rx="6" />
-          <rect x="200" y="92" width="92" height="76" rx="6" />
-          <rect x="8" y="188" width="86" height="64" rx="6" />
-          <rect x="112" y="188" width="70" height="64" rx="6" />
-        </g>
-        {/* парк и вода */}
-        <rect x="200" y="188" width="92" height="64" rx="6" fill="#d7e5cf" />
-        <path d="M0 236 C 60 226, 120 250, 190 238 L 190 260 L 0 260 Z" fill="#cde1e4" />
-        {/* улицы */}
-        <g stroke="#ffffff" strokeWidth="10" strokeLinecap="round">
-          <line x1="103" y1="0" x2="103" y2="260" />
-          <line x1="191" y1="0" x2="191" y2="260" />
-          <line x1="0" y1="82" x2="300" y2="82" />
-          <line x1="0" y1="178" x2="300" y2="178" />
-        </g>
-        {/* геозона */}
-        <circle cx="147" cy="128" r="62" fill="#0b6a68" fillOpacity="0.1" stroke="#0b6a68" strokeWidth="2" strokeDasharray="6 5" />
-        {/* школа внутри зоны */}
-        <rect x="122" y="104" width="50" height="40" rx="6" fill="#d3cdbd" />
-        {/* маршрут */}
-        <path
-          d="M30 250 C 60 220, 80 190, 103 178 S 140 160, 150 140"
-          fill="none"
-          stroke="#0b6a68"
-          strokeWidth="3"
-          strokeLinecap="round"
-          strokeDasharray="0.5 7"
-        />
-        {/* ребёнок */}
-        <circle className="ping" cx="150" cy="138" r="14" fill="#0b6a68" />
-        <circle cx="150" cy="138" r="12" fill="#ffffff" />
-        <circle cx="150" cy="138" r="9" fill="#0b6a68" />
-        <circle cx="150" cy="138" r="3.5" fill="#f4b740" />
-        {/* подпись зоны */}
-        <g transform="translate(147 58)">
-          <rect x="-30" y="-12" width="60" height="24" rx="12" fill="#ffffff" stroke="#cfc7b8" />
-          <text
-            textAnchor="middle"
-            dy="4.5"
-            fontSize="12"
-            fontWeight="700"
-            fill="#10292f"
-            fontFamily="var(--font-sans)"
-          >
-            {m.zoneName}
-          </text>
-        </g>
-      </svg>
+      {/* нижняя панель со статусом */}
+      <div className="relative -mt-6 rounded-t-[1.5rem] bg-surface px-4 pt-3 pb-3 shadow-sheet">
+        <div className="mx-auto mb-3 h-1 w-9 rounded-full bg-line" />
+        <div className="flex items-center gap-3">
+          <span className="grid size-10 shrink-0 place-items-center rounded-full bg-sun-wash font-display text-base font-extrabold text-sun-ink">
+            {m.childName.charAt(0)}
+          </span>
+          <span className="min-w-0">
+            <span className="block font-display text-[1.0625rem] leading-tight font-extrabold">{m.childName}</span>
+            <span className="block text-[0.75rem] text-ink-soft">{m.updated}</span>
+          </span>
+        </div>
 
-      {/* карточка статуса */}
-      <div className="relative -mt-5 rounded-t-[1.5rem] bg-surface px-5 pt-4 pb-6 shadow-[0_-8px_24px_-16px_rgb(16_41_47/0.35)]">
-        <div className="mx-auto mb-3 h-1 w-10 rounded-full bg-line" />
-        <p className="font-display text-lg leading-tight font-extrabold">{m.childName}</p>
-        <p className="text-[0.8125rem] text-ink-soft">{m.updated}</p>
+        <p className="mt-3 flex items-center gap-2 rounded-xl bg-teal-wash px-3 py-2.5 text-[0.9375rem] font-semibold text-teal">
+          <PersonWalking className="size-[1.125rem] shrink-0" strokeWidth={1.75} />
+          {m.statusLine}
+        </p>
 
-        <dl className="mt-4 grid grid-cols-2 gap-2 text-[0.8125rem]">
-          <div className="rounded-xl bg-teal-wash p-3">
-            <dt className="text-ink-soft">{m.statusLabel}</dt>
-            <dd className="mt-1 flex items-center gap-1.5 font-bold text-teal">
-              <PersonWalking className="size-4" strokeWidth={1.75} aria-hidden="true" /> {m.status}
+        <dl className="mt-1 text-[0.8125rem]">
+          <div className="flex items-center justify-between gap-3 border-b border-line py-2.5">
+            <dt className="flex items-center gap-2 text-ink-soft">
+              <Radar className="size-4" strokeWidth={1.75} />
+              {m.zoneLabel}
+            </dt>
+            <dd className="font-semibold text-teal">{m.zoneStatus}</dd>
+          </div>
+          <div className="flex items-center justify-between gap-3 border-b border-line py-2.5">
+            <dt className="flex items-center gap-2 text-ink-soft">
+              <BatteryMedium className="size-4" strokeWidth={1.75} />
+              {m.batteryLabel}
+            </dt>
+            <dd className="flex items-center gap-2 font-semibold">
+              <span className="block h-1.5 w-12 overflow-hidden rounded-full bg-line">
+                <span className="block h-full rounded-full bg-teal" style={{ width: `${m.batteryValue}%` }} />
+              </span>
+              <span className="num">{m.batteryValue}%</span>
             </dd>
           </div>
-          <div className="rounded-xl bg-teal-wash p-3">
-            <dt className="text-ink-soft">{m.zoneLabel}</dt>
-            <dd className="mt-1 flex items-center gap-1.5 font-bold text-teal">
-              <Radar className="size-4" strokeWidth={1.75} aria-hidden="true" /> {m.zoneStatus}
-            </dd>
-          </div>
-          <div className="col-span-2 flex items-center justify-between rounded-xl border border-line px-3 py-2.5">
-            <dt className="text-ink-soft">{m.batteryLabel}</dt>
-            <dd className="flex h-3 w-16 items-center rounded-[3px] border-[1.5px] border-ink p-[1.5px]">
-              <span className="block h-full w-3/4 rounded-[1px] bg-teal" />
-            </dd>
-          </div>
-          <div className="col-span-2 flex items-center justify-between rounded-xl border border-line px-3 py-2.5">
-            <dt className="flex items-center gap-1.5 text-ink-soft">
-              <Siren className="size-4" strokeWidth={1.75} aria-hidden="true" /> {m.sosLabel}
+          <div className="flex items-center justify-between gap-3 py-2.5">
+            <dt className="flex items-center gap-2 text-ink-soft">
+              <Siren className="size-4" strokeWidth={1.75} />
+              {m.sosLabel}
             </dt>
             <dd className="font-semibold">{m.sosStatus}</dd>
           </div>
         </dl>
+      </div>
+
+      {/* таб-бар */}
+      <div className="grid grid-cols-3 border-t border-line bg-surface px-2 pt-2 pb-4 text-[0.6875rem] font-semibold">
+        {[MapIcon, Radar, Bell].map((Icon, i) => (
+          <span
+            key={m.tabs[i]}
+            className={`flex flex-col items-center gap-1 ${i === 0 ? "text-teal" : "text-ink-soft"}`}
+          >
+            <Icon className="size-5" strokeWidth={1.75} />
+            {m.tabs[i]}
+          </span>
+        ))}
       </div>
     </PhoneFrame>
   );

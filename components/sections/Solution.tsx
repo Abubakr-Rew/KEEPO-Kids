@@ -39,7 +39,7 @@ export function Solution() {
               <tbody key={r.label} className="border-b border-line last:border-b-0">
                 {/* на мобильных подпись строки выносится над ячейками */}
                 <tr className="sm:hidden">
-                  <th scope="colgroup" colSpan={2} className="px-4 pt-4 text-[0.8125rem] font-bold tracking-wide text-ink-soft uppercase">
+                  <th scope="colgroup" colSpan={2} className="px-4 pt-4 text-[0.9375rem] font-semibold text-ink-soft">
                     {r.label}
                   </th>
                 </tr>

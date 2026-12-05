@@ -1,124 +1,33 @@
+/* Hallmark · shape: kept · genre: editorial · theme: brand · redesign: restyle · copy: verbatim · job: learn and get in touch
+ * paper: oklch(98% 0.005 85) · accent: oklch(46.5% 0.08 190) · display: Nunito · body: Nunito Sans · hero: kept · nav: kept · footer: kept · signature: the parent app map screen, the child inside the school zone
+ * axes: light/rounded-sans/cool · posture: restrained · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V3 · weakest: V, the section order is the brief's own; variety comes from the compositions, not the order */
+/* Hallmark · waive 47b · one frame on the page, the parent app map screen inside · parents of KEEPO Kids will live in this map screen, so the phone frame carries the product itself */
+/* Hallmark · waive 84 · the parent app does not run yet · KEEPO Kids is still in development, so the map screen is built and the app-map-screen slot takes the real capture later */
 @import "tailwindcss";
-
-/*
- * KEEPO Kids — дизайн-токены.
- * Палитра спокойная, с низкой сенсорной нагрузкой: тёплая «бумага», глубокий
- * бирюзовый как цвет бренда, солнечно-жёлтый акцент и кирпичный только для тревог.
- * Все пары текст/фон проверены на контраст не ниже 4.5:1.
- */
-@theme {
-  --color-paper: #faf8f4;
-  --color-surface: #ffffff;
-  --color-sand: #f1ece2;
-  --color-line: #e3ddd1;
-  --color-line-strong: #cfc7b8;
-
-  --color-ink: #10292f;
-  --color-ink-soft: #46595e;
-  --color-ink-on-dark: #b9c9cb;
-
-  --color-teal: #0b6a68;
-  --color-teal-deep: #08504f;
-  --color-teal-wash: #e3f0ee;
-
-  --color-sun: #f4b740;
-  --color-sun-wash: #fcf1d8;
-  --color-sun-ink: #8a5a00;
-
-  --color-alert: #a63c1a;
-  --color-alert-wash: #fbe7de;
-
-  --font-display: var(--font-nunito), ui-rounded, system-ui, sans-serif;
-  --font-sans: var(--font-nunito-sans), system-ui, -apple-system, "Segoe UI", sans-serif;
-
-  --radius-sm: 0.5rem;
-  --radius-md: 0.875rem;
-  --radius-lg: 1.375rem;
-  --radius-xl: 2rem;
-
-  --shadow-soft: 0 1px 2px rgb(16 41 47 / 0.06), 0 8px 24px -12px rgb(16 41 47 / 0.18);
-  --shadow-device: 0 2px 4px rgb(16 41 47 / 0.08), 0 30px 60px -30px rgb(16 41 47 / 0.45);
-
-  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-@layer base {
-  html {
-    scroll-behavior: smooth;
-    scroll-padding-top: 5rem;
-    -webkit-text-size-adjust: 100%;
-  }
-
-  body {
-    background: var(--color-paper);
-    color: var(--color-ink);
-    font-family: var(--font-sans);
-    font-size: 1.0625rem;
-    line-height: 1.6;
-    text-rendering: optimizeLegibility;
-    -webkit-font-smoothing: antialiased;
-  }
-
-  h1,
-  h2,
-  h3 {
-    font-family: var(--font-display);
-    text-wrap: balance;
-    letter-spacing: -0.015em;
-  }
-
-  p {
-    text-wrap: pretty;
-  }
-
-  ::selection {
-    background: var(--color-sun);
-    color: var(--color-ink);
-  }
-
-  :focus-visible {
-    outline: 3px solid var(--color-teal);
-    outline-offset: 3px;
-    border-radius: 0.375rem;
-  }
-
-  .on-dark :focus-visible {
-    outline-color: var(--color-sun);
-  }
-}
+@import "./tokens.css";
+@import "./base.css" layer(base);
 
 @layer components {
   .container-page {
     width: 100%;
-    max-width: 72rem;
+    max-width: var(--container);
     margin-inline: auto;
-    padding-inline: 1.25rem;
-  }
-
-  @media (min-width: 640px) {
-    .container-page {
-      padding-inline: 2rem;
-    }
+    padding-inline: var(--gutter);
   }
 
   .section {
-    padding-block: 4.5rem;
-  }
-
-  @media (min-width: 1024px) {
-    .section {
-      padding-block: 7rem;
-    }
+    padding-block: var(--section-gap);
   }
 
   .h2 {
-    font-size: clamp(1.875rem, 1.2rem + 2.6vw, 3rem);
+    font-size: var(--text-section);
     line-height: 1.1;
     font-weight: 800;
   }
 
   .lead {
-    font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+    font-size: var(--text-lead);
     line-height: 1.6;
     color: var(--color-ink-soft);
     max-width: 40rem;
@@ -128,20 +37,21 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 0.5rem;
+    gap: var(--space-xs);
     min-height: 3rem;
-    padding: 0.75rem 1.5rem;
-    border-radius: 999px;
+    padding: var(--space-sm) var(--space-lg);
+    border-radius: var(--radius-pill);
     font-family: var(--font-display);
     font-weight: 800;
     font-size: 1rem;
     line-height: 1.2;
+    white-space: nowrap;
     cursor: pointer;
     transition:
-      background-color 180ms var(--ease-out-soft),
-      color 180ms var(--ease-out-soft),
-      border-color 180ms var(--ease-out-soft),
-      transform 180ms var(--ease-out-soft);
+      background-color var(--dur-short) var(--ease-out-soft),
+      color var(--dur-short) var(--ease-out-soft),
+      border-color var(--dur-short) var(--ease-out-soft),
+      transform var(--dur-micro) var(--ease-out-soft);
   }
 
   .btn:active {
@@ -150,7 +60,7 @@
 
   .btn-primary {
     background: var(--color-teal);
-    color: #fff;
+    color: var(--color-on-teal);
   }
 
   .btn-primary:hover {
@@ -169,7 +79,7 @@
 
   /* Плейсхолдеры [В СКОБКАХ]: заметны, чтобы команда не забыла их заменить */
   .placeholder {
-    font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+    font-family: var(--font-mono);
     font-size: 0.9em;
     background: var(--color-sun-wash);
     color: var(--color-sun-ink);
@@ -185,8 +95,8 @@
   opacity: 0;
   transform: translateY(14px);
   transition:
-    opacity 480ms var(--ease-out-soft),
-    transform 480ms var(--ease-out-soft);
+    opacity var(--dur-long) var(--ease-out-soft),
+    transform var(--dur-long) var(--ease-out-soft);
   transition-delay: var(--reveal-delay, 0ms);
 }
 
@@ -195,11 +105,11 @@
   transform: none;
 }
 
-/* Мягкая пульсация метки ребёнка на карте */
+/* Мягкая пульсация метки ребёнка на карте: единственное «живое» движение */
 @keyframes keepo-ping {
   0% {
     transform: scale(0.6);
-    opacity: 0.55;
+    opacity: 0.5;
   }
   80%,
   100% {
@@ -214,6 +124,8 @@
   animation: keepo-ping 2.8s var(--ease-out-soft) infinite;
 }
 
+/* Сниженное движение: убираем смещения и пульсацию, но оставляем
+   мгновенную смену цвета у кнопок и ссылок как обратную связь. */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -230,11 +142,14 @@
     opacity: 0;
   }
 
-  *,
-  *::before,
-  *::after {
-    transition-duration: 0.01ms !important;
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
+  .btn,
+  .btn:active {
+    transform: none;
+    transition-property: background-color, color, border-color;
+  }
+
+  .motion-safe-only {
+    transition: none !important;
+    transform: none !important;
   }
 }

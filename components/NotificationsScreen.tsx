@@ -4,9 +4,9 @@ import { LogoMark } from "./Logo";
 import { PhoneFrame } from "./PhoneFrame";
 
 const tones = {
-  alert: { wrap: "bg-alert-wash", icon: "bg-alert text-white", title: "text-alert", Icon: Siren },
+  alert: { wrap: "bg-alert-wash", icon: "bg-alert text-on-teal", title: "text-alert", Icon: Siren },
   warn: { wrap: "bg-sun-wash", icon: "bg-sun text-ink", title: "text-sun-ink", Icon: BellRing },
-  info: { wrap: "bg-teal-wash", icon: "bg-teal text-white", title: "text-teal", Icon: Radar },
+  info: { wrap: "bg-teal-wash", icon: "bg-teal text-on-teal", title: "text-teal", Icon: Radar },
 } as const;
 
 /** Макет экрана уведомлений родительского приложения. */

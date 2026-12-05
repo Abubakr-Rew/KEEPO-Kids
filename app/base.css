@@ -1,0 +1,65 @@
+/* Базовые правила (слой base): то, что Floor hallmark уже решил за нас. */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html,
+body {
+  overflow-x: clip;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-h) + var(--space-md));
+  -webkit-text-size-adjust: 100%;
+  scrollbar-color: var(--color-line-strong) var(--color-paper);
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  caret-color: var(--color-teal);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  font-synthesis: none;
+  letter-spacing: -0.015em;
+  overflow-wrap: break-word;
+  min-width: 0;
+  text-wrap: balance;
+}
+
+p { text-wrap: pretty; }
+
+::selection {
+  background: var(--color-sun);
+  color: var(--color-ink);
+}
+
+a {
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
+/* Фокус появляется мгновенно и виден на любом фоне */
+:focus-visible {
+  outline: 3px solid var(--color-teal);
+  outline-offset: 3px;
+  border-radius: var(--radius-sm);
+}
+
+.on-dark :focus-visible,
+.on-teal :focus-visible {
+  outline-color: var(--color-sun);
+}
+
+.num { font-variant-numeric: tabular-nums; }
+
+/* Слот под реальный скриншот: если команда подставит картинку, макет скрывается */
+[data-slot] { position: relative; overflow: hidden; }
+[data-slot] > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1; }
+[data-slot]:has(> img) > :not(img):not([data-keep]) { display: none !important; }

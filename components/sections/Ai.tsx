@@ -20,14 +20,14 @@ export function Ai() {
               )}
               <div
                 className={`flex gap-4 rounded-[var(--radius-lg)] border p-5 md:flex-col md:p-6 ${
-                  i === 1 ? "border-teal bg-teal text-white" : "border-line bg-surface"
+                  i === 1 ? "border-teal bg-teal text-on-teal" : "border-line bg-surface"
                 }`}
                 data-reveal
                 style={delay(i)}
               >
                 <span
                   className={`grid size-12 shrink-0 place-items-center rounded-full ${
-                    i === 1 ? "bg-white/15 text-sun" : "bg-teal-wash text-teal"
+                    i === 1 ? "bg-on-teal/15 text-sun" : "bg-teal-wash text-teal"
                   }`}
                 >
                   <Icon name={step.icon} className="size-6" />
@@ -37,7 +37,7 @@ export function Ai() {
                     <span className="sr-only">Шаг {i + 1}. </span>
                     {step.title}
                   </span>
-                  <span className={`mt-1 block ${i === 1 ? "text-white" : "text-ink-soft"}`}>{step.text}</span>
+                  <span className={`mt-1 block ${i === 1 ? "text-on-teal" : "text-ink-soft"}`}>{step.text}</span>
                 </span>
               </div>
             </li>
@@ -73,23 +73,24 @@ export function Ai() {
             </h3>
             <p className="mt-4 text-ink-soft">{ai.battery.text}</p>
           </div>
-          <dl className="grid gap-3 sm:grid-cols-2">
-            <div className="rounded-[var(--radius-md)] border border-line-strong bg-paper p-5">
+          {/* одно вместилище: два состояния разделены линией, без карточек внутри */}
+          <dl className="grid divide-y divide-line-strong sm:grid-cols-2 sm:divide-x sm:divide-y-0">
+            <div className="pb-5 sm:pr-8 sm:pb-0">
               <dt className="flex items-center gap-2 font-semibold text-ink-soft">
                 <Icon name="standing" className="size-5" />
                 {ai.battery.idle.label}
               </dt>
-              <dd className="mt-4 flex items-center gap-2 font-display text-lg font-extrabold">
+              <dd className="mt-3 flex items-center gap-2 font-display text-lg font-extrabold">
                 <Satellite className="size-5 text-ink-soft" strokeWidth={1.75} aria-hidden="true" />
                 {ai.battery.idle.gps}
               </dd>
             </div>
-            <div className="rounded-[var(--radius-md)] border border-teal bg-surface p-5">
+            <div className="pt-5 sm:pt-0 sm:pl-8">
               <dt className="flex items-center gap-2 font-semibold text-ink-soft">
                 <Icon name="walking" className="size-5" />
                 {ai.battery.moving.label}
               </dt>
-              <dd className="mt-4 flex items-center gap-2 font-display text-lg font-extrabold text-teal">
+              <dd className="mt-3 flex items-center gap-2 font-display text-lg font-extrabold text-teal">
                 <Satellite className="size-5" strokeWidth={1.75} aria-hidden="true" />
                 {ai.battery.moving.gps}
               </dd>

@@ -1,0 +1,103 @@
+/*
+ * KEEPO Kids — токены дизайн-системы.
+ * Все цвета, шрифты, размеры, радиусы, тени и кривые живут только здесь.
+ * Пары текст/фон проверены: обычный текст не ниже 4.5:1, крупный и иконки не ниже 3:1.
+ */
+@theme static {
+  /* бумага и поверхности */
+  --color-paper: #faf8f4;
+  --color-sand: #f1ece2;
+  --color-surface: oklch(99.6% 0.002 180);
+  --color-line: #e3ddd1;
+  --color-line-strong: #cfc7b8;
+
+  /* текст */
+  --color-ink: #10292f;
+  --color-ink-soft: #46595e;
+  --color-ink-on-dark: #b9c9cb;
+  --color-on-teal: oklch(99% 0.006 180);
+
+  /* бренд */
+  --color-teal: #0b6a68;
+  --color-teal-deep: #08504f;
+  --color-teal-deeper: #063f3e;
+  --color-teal-wash: #e3f0ee;
+  --color-sun: #f4b740;
+  --color-sun-wash: #fcf1d8;
+  --color-sun-ink: #8a5a00;
+  --color-alert: #a63c1a;
+  --color-alert-wash: #fbe7de;
+  --color-night-line: #24434a;
+
+  /* карта в макете приложения */
+  --color-map-land: oklch(95.6% 0.009 120);
+  --color-map-block: oklch(92.6% 0.011 110);
+  --color-map-building: oklch(88.4% 0.013 95);
+  --color-map-school: oklch(85% 0.03 75);
+  --color-map-park: oklch(90.5% 0.05 145);
+  --color-map-water: oklch(87% 0.045 220);
+  --color-map-road: oklch(99.4% 0.003 100);
+  --color-map-road-edge: oklch(86.5% 0.012 100);
+  --color-map-avenue: oklch(94.5% 0.06 90);
+  --color-map-avenue-edge: oklch(84% 0.07 85);
+
+  /* шрифты */
+  --font-display: var(--font-nunito), ui-rounded, system-ui, sans-serif;
+  --font-sans: var(--font-body-face), system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
+
+  /* шкала текста (свои имена, не перекрывают шкалу Tailwind) */
+  --text-display: clamp(2.375rem, 1.6rem + 3.4vw, 3.875rem);
+  --text-section: clamp(1.875rem, 1.2rem + 2.6vw, 3rem);
+  --text-title: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+  --text-lead: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+  --text-statement: clamp(1.75rem, 1.1rem + 2.8vw, 3.25rem);
+
+  /* радиусы: один на уровень вложенности */
+  --radius-sm: 0.5rem;
+  --radius-md: 0.875rem;
+  --radius-lg: 1.375rem;
+  --radius-xl: 2rem;
+  --radius-pill: 999px;
+
+  /* тени: всегда со смещением и мягким размытием */
+  --shadow-soft: 0 1px 2px rgb(16 41 47 / 0.06), 0 8px 24px -12px rgb(16 41 47 / 0.18);
+  --shadow-device: 0 2px 4px rgb(16 41 47 / 0.08), 0 30px 60px -30px rgb(16 41 47 / 0.45);
+  --shadow-sheet: 0 -8px 24px -16px rgb(16 41 47 / 0.35);
+  --shadow-control: 0 1px 2px rgb(16 41 47 / 0.12), 0 4px 10px -4px rgb(16 41 47 / 0.25);
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:root {
+  --space-3xs: 2px;
+  --space-2xs: 4px;
+  --space-xs: 8px;
+  --space-sm: 12px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 40px;
+  --space-2xl: 64px;
+  --space-3xl: 96px;
+  --space-4xl: 144px;
+
+  --dur-micro: 120ms;
+  --dur-short: 200ms;
+  --dur-long: 480ms;
+
+  --container: 72rem;
+  --gutter: 20px;
+  --section-gap: 72px;
+  --header-h: 64px;
+
+  --z-sticky-nav: 300;
+  --z-skip: 400;
+}
+
+@media (min-width: 640px) {
+  :root { --gutter: 32px; }
+}
+
+@media (min-width: 1024px) {
+  :root { --section-gap: 128px; --header-h: 72px; }
+}
