@@ -24,8 +24,6 @@ npm run build   # готовый сайт появится в папке out/
 
 ## Публикация
 
-- **Vercel:** импортируйте репозиторий, настройки по умолчанию подойдут.
-- **GitHub Pages:** при пуше в `main` сайт собирается и публикуется сам
-  (`.github/workflows/deploy.yml`). Один раз включите в репозитории
-  Settings → Pages → Source: **GitHub Actions**.
-  Адрес: `https://<владелец>.github.io/<репозиторий>/`.
+Сайт развёрнут на **Vercel**: https://keepo-kids.vercel.app/ — каждый пуш в `main` публикуется автоматически.
+Ссылка на картинку превью (Open Graph) берёт домен из Vercel сама. Если подключите свой домен,
+задайте в Vercel переменную `NEXT_PUBLIC_SITE_URL`, например `https://keepo.kg`.

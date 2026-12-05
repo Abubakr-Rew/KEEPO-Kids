@@ -21,8 +21,14 @@ const SLOTS_SCRIPT = `window.hallmarkSlots = (m) => { for (const [k, v] of Objec
 document.querySelectorAll('[data-slot] img').forEach((i) => { if (i.complete && !i.naturalWidth) i.remove(); else i.addEventListener('error', () => i.remove(), { once: true }); });`;
 
 export const metadata: Metadata = {
-  // Адрес сайта для абсолютных ссылок Open Graph: задайте NEXT_PUBLIC_SITE_URL при сборке.
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"),
+  // Адрес сайта для абсолютных ссылок Open Graph (картинка превью в мессенджерах).
+  // На Vercel берётся домен продакшена автоматически; свой домен можно задать через NEXT_PUBLIC_SITE_URL.
+  metadataBase: new URL(
+    process.env.NEXT_PUBLIC_SITE_URL ||
+      (process.env.VERCEL_PROJECT_PRODUCTION_URL
+        ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+        : "http://localhost:3000"),
+  ),
   title: site.title,
   description: site.description,
   openGraph: {
